@@ -2,14 +2,14 @@
 
 Página de una sola pieza: portada/autor → marco normativo (DL 1440) → tablero de seguimiento de la ejecución del gasto público peruano (datos abiertos del MEF, Consulta Amigable — Gasto Diario) → reportes descargables → servicios → contacto. Publicada en:
 
-**https://seguimiento-presupuestal.vidartegarcia.com/**
+**https://presupuesto.vidartegarcia.com/**
 
 ## Qué hay en este repositorio
 
 - `index.html` — la página completa (portada, DL 1440, y el tablero incrustado por `<iframe>`). Esto es lo que carga la URL raíz.
 - `assets/*.jpg` — fotos de la portada.
 - `tablero/index.html` — el tablero en sí: un archivo HTML/CSS/JS autocontenido (los datos ya están incrustados adentro como JSON; no depende de ningún backend). Se puede abrir solo (`/tablero/`) o incrustado dentro de `index.html`.
-- `CNAME` — le dice a GitHub Pages que este sitio responde en `seguimiento-presupuestal.vidartegarcia.com`. No borrar.
+- `CNAME` — le dice a GitHub Pages que este sitio responde en `presupuesto.vidartegarcia.com`. No borrar.
 - `build_dashboard_data.py` — lee el parquet crudo del MEF y genera los cubos agregados (`data/*.json`).
 - `inject_data.py` — inyecta esos cubos dentro de la plantilla y genera `tablero/index.html`.
 
