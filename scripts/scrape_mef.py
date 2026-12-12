@@ -74,7 +74,8 @@ DIMENSIONES = [
 ]
 COLUMNAS = (
     ["MES_EJE", "NIVEL_GOBIERNO", "TIPO_ACT_PROY", "SEC_EJEC", "EJECUTORA_NOMBRE",
-     "DEPARTAMENTO_EJECUTORA", "DEPARTAMENTO_EJECUTORA_NOMBRE"]
+     "DEPARTAMENTO_EJECUTORA", "DEPARTAMENTO_EJECUTORA_NOMBRE",
+     "PROVINCIA_EJECUTORA_NOMBRE", "DISTRITO_EJECUTORA_NOMBRE"]
     + [c for d in DIMENSIONES for c in d[:2]]
     + list(MONTOS)
 )
@@ -101,6 +102,9 @@ CUBOS = {
     "proyecto_anual": (["PRODUCTO_PROYECTO", "SECTOR", "NIVEL_GOB"], ["PIM"], "anual_proyecto"),
     "proyecto_flujo": (["PRODUCTO_PROYECTO", "SECTOR", "NIVEL_GOB"], ["DEVENGADO"], "mensual_proyecto"),
     # diagnóstico: en qué meses aparece el PIM (debería ser solo en MES_EJE = 0)
+    # por distrito donde tiene su sede la entidad (municipalidad distrital y otras ejecutoras)
+    "distrito_anual": (["DEP_EJ", "PROV_EJ", "DIST_EJ", "NIVEL_GOB"], ["PIM"], "anual"),
+    "distrito_flujo": (["DEP_EJ", "PROV_EJ", "DIST_EJ", "NIVEL_GOB"], ["DEVENGADO"], "mensual"),
     "_pim_por_mes": (["MES_EJE"], ["PIM"], "todo"),
 }
 
@@ -187,6 +191,9 @@ def preparar(bloque: pd.DataFrame) -> pd.DataFrame:
     if sin_pliego.any():
         df.loc[sin_pliego, "PLIEGO"] = etiqueta(
             bloque.loc[sin_pliego, "SEC_EJEC"], bloque.loc[sin_pliego, "EJECUTORA_NOMBRE"], False)
+    df["DEP_EJ"] = pd.to_numeric(bloque["DEPARTAMENTO_EJECUTORA"], errors="coerce").fillna(0).astype(int)
+    df["PROV_EJ"] = bloque["PROVINCIA_EJECUTORA_NOMBRE"].fillna("").str.strip()
+    df["DIST_EJ"] = bloque["DISTRITO_EJECUTORA_NOMBRE"].fillna("").str.strip()
     for col, salida in MONTOS.items():
         df[salida] = pd.to_numeric(bloque[col], errors="coerce").fillna(0.0)
     return df
@@ -269,6 +276,17 @@ def ordenar_mes(df: pd.DataFrame) -> pd.DataFrame:
     return df.assign(_m=df["MES"].str.split(".").str[0].astype(int)).sort_values(["_m"]).drop(columns="_m")
 
 
+def distritos(c: dict[str, pd.DataFrame]) -> dict:
+    """Formato compacto (filas como listas) para que el JSON pese poco."""
+    k = ["DEP_EJ", "PROV_EJ", "DIST_EJ", "NIVEL_GOB"]
+    d = c["distrito_anual"].merge(c["distrito_flujo"], on=k, how="outer").fillna(0.0)
+    d = d[(d["DIST_EJ"] != "") & ((d["PIM"] > 0) | (d["DEVENGADO"] > 0))]
+    d = d.sort_values(["DEP_EJ", "PROV_EJ", "DIST_EJ", "NIVEL_GOB"])
+    filas = [[int(r.DEP_EJ), r.PROV_EJ, r.DIST_EJ, int(str(r.NIVEL_GOB)[0]), round(r.PIM), round(r.DEVENGADO)]
+             for r in d.itertuples(index=False)]
+    return {"cols": ["dep", "prov", "dist", "niv", "pim", "dev"], "rows": filas}
+
+
 def construir(cubos: dict[str, pd.DataFrame], anio: int, fecha_corte: str) -> dict[str, object]:
     c = cubos
     meses = sorted(set(c["serie_mensual"]["MES"]), key=lambda m: int(m.split(".")[0]))
@@ -310,6 +328,7 @@ def construir(cubos: dict[str, pd.DataFrame], anio: int, fecha_corte: str) -> di
         "generica_ejec": registros(c["generica_ejec"], ["GENERICA", "NIVEL_GOB", "MES"]),
         "top_pliegos": registros(pliegos),
         "top_proyectos": registros(proy),
+        "distrito": distritos(c),
     }
 
 
