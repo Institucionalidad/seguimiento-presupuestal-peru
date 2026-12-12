@@ -192,7 +192,7 @@
   .step h4{font-size:15.5px;margin-bottom:4px;}
   .step p{margin:0;font-size:14px;color:var(--text-secondary);}
 
-  /* ---------- SOBRE MÍ ---------- */
+  /* ---------- SOBRE EL AUTOR ---------- */
   .about{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center;}
   .about-photos{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:10px;height:440px;}
   .about-photos img{width:100%;height:100%;object-fit:cover;border-radius:14px;}
@@ -346,7 +346,7 @@
       <a href="#tablero">Tablero</a>
       <a href="#reportes">Reportes</a>
       <a href="#servicios">Servicios</a>
-      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#sobre-el-autor">Sobre el autor</a>
       <a href="#contacto">Contacto</a>
     </div>
     <a class="btn btn-primary btn-sm nav-cta" href="#contacto">Cotizar un tablero</a>
@@ -519,7 +519,7 @@
     <div class="callout reveal">
       <div>
         <h3>¿Quieres este tablero con los datos de tu entidad?</h3>
-        <p>Lo adapto a tu gobierno regional, municipalidad o programa, con tu identidad y actualización automática.</p>
+        <p>Daniel lo adapta a tu gobierno regional, municipalidad o programa, con tu identidad y actualización automática.</p>
       </div>
       <a class="btn btn-accent" href="#contacto" data-servicio="Construcción de tablero">Quiero mi tablero →</a>
     </div>
@@ -597,16 +597,16 @@
     </div>
 
     <div class="steps">
-      <div class="step reveal"><h4>Conversamos</h4><p>Me cuentas qué necesitas seguir y para quién.</p></div>
-      <div class="step reveal"><h4>Propuesta</h4><p>Alcance, plazos y costo en un documento corto.</p></div>
-      <div class="step reveal"><h4>Construcción</h4><p>Desarrollo el análisis o tablero contigo.</p></div>
-      <div class="step reveal"><h4>Entrega y soporte</h4><p>Capacito a tu equipo y lo mantengo al día.</p></div>
+      <div class="step reveal"><h4>Conversamos</h4><p>Cuentas qué necesitas seguir y para quién es la información.</p></div>
+      <div class="step reveal"><h4>Propuesta</h4><p>Recibes alcance, plazos y costo en un documento corto.</p></div>
+      <div class="step reveal"><h4>Construcción</h4><p>Daniel desarrolla el análisis o tablero contigo, con revisiones.</p></div>
+      <div class="step reveal"><h4>Entrega y soporte</h4><p>Capacitación a tu equipo y mantenimiento al día.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ============================ SOBRE MÍ ============================ -->
-<section id="sobre-mi">
+<!-- ============================ SOBRE EL AUTOR ============================ -->
+<section id="sobre-el-autor">
   <div class="wrap about">
     <div class="about-photos reveal">
       <img src="assets/daniel-lideres-mef.jpg" alt="Daniel Vidarte García presentando en el I Curso de Extensión Universitaria (+Líderes) del Ministerio de Economía y Finanzas">
@@ -614,9 +614,9 @@
       <img src="assets/daniel-pizarra.jpg" alt="Daniel Vidarte García desarrollando modelos económicos en una pizarra">
     </div>
     <div class="reveal">
-      <div class="eyebrow">Sobre mí</div>
+      <div class="eyebrow">Sobre el autor</div>
       <h2>Daniel Vidarte García</h2>
-      <p class="role">Economista (UNPRG) especializado en presupuesto público, análisis de políticas basado en evidencia y automatización de datos. He trabajado dentro del Estado, así que conozco cómo se ejecuta el gasto desde adentro.</p>
+      <p class="role">Economista (UNPRG) especializado en presupuesto público, análisis de políticas basado en evidencia y automatización de datos. Ha trabajado dentro del Estado en los tres niveles de gobierno, por lo que conoce cómo se ejecuta el gasto desde adentro.</p>
       <div class="facts">
         <div class="fact"><b>4</b><span>ministerios</span></div>
         <div class="fact"><b>3</b><span>niveles de gobierno</span></div>
@@ -630,7 +630,7 @@
         <span class="chip">GORE Lambayeque</span>
         <span class="chip">Municipalidad Provincial de Chiclayo</span>
       </div>
-      <blockquote>"Un economista con un perfil técnico, respaldado por un equipo sólido, puede mantenerse firme ante los vaivenes políticos y aportar soluciones basadas en evidencia."</blockquote>
+      <blockquote>"Un economista con un perfil técnico, respaldado por un equipo sólido, puede mantenerse firme ante los vaivenes políticos y aportar soluciones basadas en evidencia."<br><small style="font-weight:600;color:var(--text-muted)">— Daniel Vidarte García</small></blockquote>
     </div>
   </div>
 </section>
@@ -689,7 +689,7 @@
     <div class="sec-head reveal">
       <div class="eyebrow">Contacto</div>
       <h2>Hablemos de tu proyecto</h2>
-      <p>Cuéntame qué necesitas y te respondo en menos de 48 horas hábiles con una propuesta.</p>
+      <p>Cuenta qué necesitas y Daniel te responderá en menos de 48 horas hábiles con una propuesta.</p>
     </div>
     <div class="contact-grid">
       <form id="contactForm" class="contact-form reveal" novalidate>
@@ -721,12 +721,12 @@
         </div>
         <div class="contact-card">
           <h3>Correo</h3>
-          <p>Escríbeme directamente.</p>
+          <p>Escribe directamente a Daniel.</p>
           <a class="btn btn-secondary" id="ctEmail" href="mailto:daniel@vidartegarcia.com">daniel@vidartegarcia.com</a>
         </div>
         <div class="contact-card" id="ctLiCard" hidden>
           <h3>LinkedIn</h3>
-          <p>Conoce mi trayectoria.</p>
+          <p>Conoce su trayectoria.</p>
           <a class="btn btn-secondary" id="ctLi" href="#" target="_blank" rel="noopener">Ver perfil ↗</a>
         </div>
       </div>
@@ -1026,7 +1026,7 @@
       const q = buscar.value.trim().toLowerCase();
       const t = tipoSel.value;
       const vis = reportes.filter(r => (!t || r.tipo === t) && (!q || (r.titulo + ' ' + (r.descripcion||'')).toLowerCase().includes(q)));
-      if (!reportes.length){ lista.innerHTML = '<div class="rep-empty" style="grid-column:1/-1">Muy pronto publicaré aquí los primeros reportes. Si quieres recibirlos, <a href="#contacto" data-servicio="Reportes periódicos">déjame tu correo</a>.</div>'; return; }
+      if (!reportes.length){ lista.innerHTML = '<div class="rep-empty" style="grid-column:1/-1">Muy pronto se publicarán aquí los primeros reportes. Si quieres recibirlos, <a href="#contacto" data-servicio="Reportes periódicos">deja tu correo</a>.</div>'; return; }
       if (!vis.length){ lista.innerHTML = '<div class="rep-empty" style="grid-column:1/-1">Ningún reporte coincide con la búsqueda.</div>'; return; }
       lista.innerHTML = vis.map(r => {
         const url = 'reportes/' + encodeURIComponent(r.archivo);
@@ -1109,16 +1109,16 @@
           const r = await fetch(C.formEndpoint, { method:'POST', headers:{'Accept':'application/json'}, body:new FormData(form) });
           if (!r.ok) throw new Error(r.status);
           form.reset();
-          aviso('¡Gracias! Recibí tu mensaje y te responderé pronto.', true);
+          aviso('¡Gracias! Daniel recibió tu mensaje y te responderá pronto.', true);
         } catch(err) {
-          aviso('No se pudo enviar el formulario. Escríbeme directamente a ' + C.email + '.', false);
+          aviso('No se pudo enviar el formulario. Escribe directamente a ' + C.email + '.', false);
         } finally { btn.disabled = false; btn.textContent = 'Enviar mensaje'; }
         return;
       }
       const asunto = `${d.servicio} — ${d.institucion || d.nombre}`;
       const cuerpo = `${d.mensaje}\n\n—\nNombre: ${d.nombre}\nInstitución: ${d.institucion || '-'}\nCorreo: ${d.correo}\nTeléfono: ${d.telefono || '-'}`;
       window.location.href = `mailto:${C.email}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
-      aviso('Se abrió tu programa de correo con el mensaje listo. Si no se abrió, escríbeme a ' + C.email + '.', true);
+      aviso('Se abrió tu programa de correo con el mensaje listo. Si no se abrió, escribe a ' + C.email + '.', true);
     });
   })();
 
