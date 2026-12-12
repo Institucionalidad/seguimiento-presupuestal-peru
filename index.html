@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>¿En qué se gasta tu dinero? — Seguimiento del presupuesto público del Perú 2026 · Daniel Vidarte García</title>
+<title>¿En qué gasta el dinero el Estado? — Seguimiento del presupuesto público del Perú 2026 · Daniel Vidarte García</title>
 <meta name="description" content="Seguimiento independiente de la ejecución del presupuesto público del Perú 2026 con datos oficiales del MEF, actualizado cada semana. Tablero, reportes y servicios de análisis presupuestal y construcción de tableros.">
-<meta property="og:title" content="¿En qué se está gastando tu dinero? — Presupuesto público del Perú 2026">
+<meta property="og:title" content="¿En qué gasta el dinero el Estado? — Presupuesto público del Perú 2026">
 <meta property="og:description" content="Cifras del MEF actualizadas cada semana: cuánto tiene tu región, cuánto se ha gastado y cómo van las obras más grandes.">
 <meta property="og:image" content="assets/daniel-lideres-mef.jpg">
 <meta property="og:type" content="website">
@@ -115,7 +115,9 @@
   .tag-ok{color:var(--success-text);font-weight:800;}
 
   .region-pick{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 6px;}
-  .region-pick select{font:inherit;font-size:16px;font-weight:700;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-primary);}
+  .region-pick label{min-width:150px;}
+  .region-pick .opt{font-weight:600;color:var(--text-muted);font-size:13px;}
+  .region-pick select{max-width:100%;font:inherit;font-size:16px;font-weight:700;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-primary);}
   .region-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0;}
   .rs{background:var(--surface-2);border-radius:12px;padding:14px;}
   .rs .k{font-size:12.5px;color:var(--text-muted);font-weight:700;}
@@ -358,7 +360,7 @@
   <div class="wrap hero-grid">
     <div>
       <div class="live"><span class="dot"></span><span id="liveTxt">Datos oficiales del MEF · se actualizan cada semana</span></div>
-      <h1>¿En qué se está gastando <em>tu dinero</em>?</h1>
+      <h1>¿En qué gasta el dinero <em>el Estado</em>?</h1>
       <p class="lead">Seguimiento independiente del presupuesto público del Perú: cuánto tiene tu región, cuánto se ha gastado de verdad y cómo van las obras más grandes. Con datos oficiales, en lenguaje claro.</p>
       <div class="ctas">
         <a class="btn btn-accent" href="#facil">Entiéndelo fácil ↓</a>
@@ -441,6 +443,7 @@
       <article class="q-card wide reveal">
         <div class="q"><span class="qn">1</span><h3>¿Cuánto le toca a mi región y cuánto ya se gastó?</h3></div>
         <div class="region-pick"><label for="selDep" class="hl">Elige tu región:</label><select id="selDep"></select></div>
+        <div class="region-pick" id="distPick" hidden><label for="selDist" class="hl">Elige tu distrito <span class="opt">(opcional)</span>:</label><select id="selDist"><option value="">Todos los distritos</option></select></div>
         <div class="region-stats">
           <div class="rs"><div class="k">Presupuesto</div><div class="v num" id="rPim">—</div></div>
           <div class="rs"><div class="k">Gastado</div><div class="v num" id="rDev">—</div></div>
@@ -766,7 +769,7 @@
     const nf0 = new Intl.NumberFormat('es-PE', {maximumFractionDigits:0});
     const nf1 = new Intl.NumberFormat('es-PE', {maximumFractionDigits:1, minimumFractionDigits:1});
     const pct = x => nf1.format(x*100) + '%';
-    const mm = s => 'S/ ' + nf0.format(s/1e6) + ' M';           // millones
+    const mm = s => Math.abs(s) < 1e8 && s !== 0 ? 'S/ ' + nf1.format(s/1e6) + ' M' : 'S/ ' + nf0.format(s/1e6) + ' M';   // millones
     const big = s => s >= 1e9 ? 'S/ ' + nf1.format(s/1e9) + ' mil M' : mm(s);
     const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','setiembre','octubre','noviembre','diciembre'];
     const MES3 = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Set','Oct','Nov','Dic'];
@@ -826,7 +829,7 @@
 
       // ---- Q1 región
       const deps = {};
-      const dep = r => { const n = limpio(r.DEPARTAMENTO_META); if(!n) return null; return deps[n] ??= {nombre:titulo(r.DEPARTAMENTO_META), pim:0, dev:0, niv:{}}; };
+      const dep = r => { const n = limpio(r.DEPARTAMENTO_META); if(!n) return null; return deps[n] ??= {nombre:titulo(r.DEPARTAMENTO_META), cod:parseInt(r.DEPARTAMENTO_META,10), pim:0, dev:0, niv:{}}; };
       D.departamento_pim.forEach(r => { const d = dep(r); if(!d) return; d.pim += r.PIM; const nv = r.NIVEL_GOB[0]; (d.niv[nv] ??= {pim:0,dev:0}).pim += r.PIM; });
       D.departamento_ejec.forEach(r => { const d = dep(r); if(!d) return; d.dev += r.DEVENGADO; const nv = r.NIVEL_GOB[0]; (d.niv[nv] ??= {pim:0,dev:0}).dev += r.DEVENGADO; });
       const lista = Object.values(deps).filter(d => d.pim > 0 && !/exterior/i.test(d.nombre));
@@ -835,20 +838,64 @@
       const sel = $('selDep');
       [...lista].sort((a,b) => a.nombre.localeCompare(b.nombre, 'es')).forEach(d => sel.insertAdjacentHTML('beforeend', `<option>${esc(d.nombre)}</option>`));
       sel.value = lista.some(d => d.nombre === 'Lambayeque') ? 'Lambayeque' : lista[0].nombre;
+      // distritos (sede de la entidad): data/distrito.json, formato compacto
+      let DIST = null;
+      const selDist = $('selDist');
+      function llenarDistritos(){
+        if (!DIST) return;
+        const d = lista.find(x => x.nombre === sel.value);
+        const ds = DIST.get(d.cod) || new Map();
+        const ops = [...ds.values()].sort((a,b) => a.prov.localeCompare(b.prov,'es') || a.dist.localeCompare(b.dist,'es'));
+        selDist.innerHTML = '<option value="">Todos los distritos</option>' + ops.map(x => `<option value="${esc(x.k)}">${esc(x.dist)} (${esc(x.prov)})</option>`).join('');
+        $('distPick').hidden = !ops.length;
+      }
+      fetch('data/distrito.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null).then(j => {
+        if (!j) return;
+        DIST = new Map();
+        for (const [dp, prov, dist, niv, pim, dev] of j.rows){
+          if (!DIST.has(dp)) DIST.set(dp, new Map());
+          const k = prov + '|' + dist, m = DIST.get(dp);
+          const x = m.get(k) || {k, prov:titulo(prov), dist:titulo(dist), pim:0, dev:0, niv:{}};
+          x.pim += pim; x.dev += dev; const n = String(niv);
+          (x.niv[n] ??= {pim:0, dev:0}); x.niv[n].pim += pim; x.niv[n].dev += dev;
+          m.set(k, x);
+        }
+        llenarDistritos();
+      }).catch(() => {});
+
+      function pintarNiv(o){
+        $('rNiv').innerHTML = ['1','2','3'].filter(n => o.niv[n] && o.niv[n].pim > 0).map(n => {
+          const x = o.niv[n], a = x.dev / x.pim;
+          return barra(NIV[n], a, ideal, `${pct(a)} · ${mm(x.pim)}`);
+        }).join('');
+        animar($('rNiv'));
+      }
       function region(){
         const d = lista.find(x => x.nombre === sel.value);
+        const dk = selDist.value;
+        const ds = DIST && DIST.get(d.cod);
+        const x = dk && ds ? ds.get(dk) : null;
+        if (x){
+          const a = x.pim ? x.dev / x.pim : 0;
+          const todos = [...ds.values()].filter(v => v.pim > 0).map(v => ({k:v.k, a:v.dev/v.pim})).sort((p,q) => q.a - p.a);
+          const pos = todos.findIndex(v => v.k === x.k) + 1;
+          $('rPim').textContent = mm(x.pim);
+          $('rDev').textContent = mm(x.dev);
+          $('rPct').innerHTML = `<span style="color:${color(a, ideal)}">${pct(a)}</span>`;
+          $('rTxt').innerHTML = `Las entidades con sede en <strong>${esc(x.dist)}</strong> (provincia de ${esc(x.prov)})${x.niv['3'] && x.niv['3'].pim > x.pim/2 ? ', sobre todo su municipalidad,' : ' (municipalidad y otras entidades del Estado ubicadas ahí)'} tienen <strong>${mm(x.pim)}</strong> de presupuesto y les quedan <strong>${mm(x.pim - x.dev)}</strong> por ejecutar. Ocupa el puesto <strong>${pos} de ${todos.length}</strong> distritos de ${esc(d.nombre)} en avance de gasto. Por nivel de gobierno:`;
+          pintarNiv(x);
+          return;
+        }
         const pos = rank.indexOf(d) + 1;
         $('rPim').textContent = mm(d.pim);
         $('rDev').textContent = mm(d.dev);
         $('rPct').innerHTML = `<span style="color:${color(d.a, ideal)}">${pct(d.a)}</span>`;
         $('rTxt').innerHTML = `${esc(d.nombre)} ocupa el puesto <strong>${pos} de ${rank.length}</strong> regiones en avance de gasto. Aún le quedan <strong>${mm(d.pim - d.dev)}</strong> por ejecutar. Así va cada nivel de gobierno dentro de la región:`;
-        $('rNiv').innerHTML = ['1','2','3'].filter(n => d.niv[n] && d.niv[n].pim > 0).map(n => {
-          const x = d.niv[n], a = x.dev / x.pim;
-          return barra(NIV[n], a, ideal, `${pct(a)} · ${mm(x.pim)}`);
-        }).join('');
-        animar($('rNiv'));
+        pintarNiv(d);
       }
-      sel.addEventListener('change', region); region();
+      sel.addEventListener('change', () => { llenarDistritos(); region(); });
+      selDist.addEventListener('change', region);
+      region();
 
       // ---- Q2 niveles + regiones
       const niveles = D.nivel_gob.map(r => ({n:NIV[r.NIVEL_GOB[0]] || titulo(r.NIVEL_GOB), a:r.DEVENGADO / r.PIM, pim:r.PIM}));
