@@ -3,6 +3,8 @@ on:
   push:
     branches: [claude/project-thread-a9dm39]
     paths: [".github/workflows/tmp-prueba-mef.yml"]
+permissions:
+  contents: write
 jobs:
   prueba:
     runs-on: ubuntu-latest
@@ -14,5 +16,9 @@ jobs:
       - run: curl -sSI https://fs.datosabiertos.mef.gob.pe/datastorefiles/2026-Gasto-Diario.zip
       - run: pip install -r scripts/requirements.txt
       - run: python scripts/scrape_mef.py --anio 2026 && python scripts/inject_data.py
-      - uses: actions/upload-artifact@v4
-        with: {name: resultado, path: "data/\ntablero/index.html"}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data tablero/index.html index.html
+          git commit -m "Datos MEF al $(python -c "import json;print(json.load(open('data/kpis.json'))['fecha_corte'])")"
+          git push
