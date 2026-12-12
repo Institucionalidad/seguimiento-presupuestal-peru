@@ -3,300 +3,580 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daniel Vidarte García — Presupuesto Público</title>
-<meta name="description" content="Tablero de seguimiento de la ejecución del presupuesto público del Perú 2026, reportes descargables y servicios de análisis presupuestal y construcción de tableros.">
+<title>¿En qué se gasta tu dinero? — Seguimiento del presupuesto público del Perú 2026 · Daniel Vidarte García</title>
+<meta name="description" content="Seguimiento independiente de la ejecución del presupuesto público del Perú 2026 con datos oficiales del MEF, actualizado cada semana. Tablero, reportes y servicios de análisis presupuestal y construcción de tableros.">
+<meta property="og:title" content="¿En qué se está gastando tu dinero? — Presupuesto público del Perú 2026">
+<meta property="og:description" content="Cifras del MEF actualizadas cada semana: cuánto tiene tu región, cuánto se ha gastado y cómo van las obras más grandes.">
+<meta property="og:image" content="assets/daniel-lideres-mef.jpg">
+<meta property="og:type" content="website">
 <style>
   :root{
     color-scheme: light;
-    --page:#f9f9f7; --surface:#fcfcfb; --surface-2:#f2f1ec;
-    --text-primary:#0b0b0b; --text-secondary:#52514e; --text-muted:#898781;
-    --grid:#e1e0d9; --baseline:#c3c2b7; --border:rgba(11,11,11,0.10);
-    --success-text:#006300;
+    --page:#f7f7f4; --surface:#ffffff; --surface-2:#efeee9;
+    --text-primary:#0b0b0b; --text-secondary:#4b4a47; --text-muted:#7d7b75;
+    --grid:#e1e0d9; --baseline:#c3c2b7; --border:rgba(11,11,11,0.09);
     --c1:#2a78d6; --c2:#eb6834; --c3:#1baf7a; --c4:#eda100;
-    --good:#0ca30c; --warning:#fab219; --serious:#ec835a; --critical:#d03b3b;
-    --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --good:#0ca30c; --warning:#e09b00; --critical:#d03b3b; --success-text:#006300;
+    --ink:#0a1b33; --ink-2:#102c52; --accent:#ffc83d;
+    --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --radius:16px;
   }
   @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
+    :root{
       color-scheme: dark;
-      --page:#0d0d0d; --surface:#1a1a19; --surface-2:#232322;
-      --text-primary:#ffffff; --text-secondary:#c3c2b7; --text-muted:#898781;
-      --grid:#2c2c2a; --baseline:#383835; --border:rgba(255,255,255,0.10);
-      --success-text:#0ca30c;
-      --c1:#3987e5; --c2:#d95926; --c3:#199e70; --c4:#c98500;
+      --page:#0d0d0d; --surface:#181817; --surface-2:#121211;
+      --text-primary:#fff; --text-secondary:#c3c2b7; --text-muted:#8f8d87;
+      --grid:#2c2c2a; --baseline:#3a3a37; --border:rgba(255,255,255,0.10);
+      --c1:#4a93ec; --success-text:#2fc12f;
     }
   }
-  :root[data-theme="dark"]{
-    color-scheme: dark;
-    --page:#0d0d0d; --surface:#1a1a19; --surface-2:#232322;
-    --text-primary:#ffffff; --text-secondary:#c3c2b7; --text-muted:#898781;
-    --grid:#2c2c2a; --baseline:#383835; --border:rgba(255,255,255,0.10);
-    --success-text:#0ca30c;
-    --c1:#3987e5; --c2:#d95926; --c3:#199e70; --c4:#c98500;
-  }
-
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{margin:0;background:var(--page);color:var(--text-primary);font-family:var(--font);line-height:1.5;}
+  html{scroll-behavior:smooth;scroll-padding-top:64px;}
+  body{margin:0;background:var(--page);color:var(--text-primary);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased;}
   img{max-width:100%;display:block;}
   a{color:var(--c1);}
-  .wrap{max-width:1100px;margin:0 auto;padding:0 24px;}
-  .wrap-narrow{max-width:760px;margin:0 auto;padding:0 24px;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px;}
+  h1,h2,h3,h4{text-wrap:balance;margin:0;font-weight:800;letter-spacing:-.015em;}
+  p{text-wrap:pretty;}
+  .num{font-variant-numeric:tabular-nums;}
 
   /* ---------- nav ---------- */
-  nav.topnav{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--surface) 92%, transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);}
-  nav.topnav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;}
-  nav.topnav .brand{font-weight:700;font-size:14.5px;color:var(--text-primary);text-decoration:none;}
-  nav.topnav .links{display:flex;gap:22px;}
-  nav.topnav .links a{font-size:13.5px;font-weight:600;color:var(--text-secondary);text-decoration:none;}
-  nav.topnav .links a:hover{color:var(--c1);}
+  nav.topnav{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--border);}
+  nav.topnav .wrap{display:flex;align-items:center;gap:20px;height:60px;}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:var(--text-primary);text-decoration:none;white-space:nowrap;}
+  .brand .logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--c1),#5b3fd6);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;}
+  .links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none;}
+  .links a{font-size:14px;font-weight:600;color:var(--text-secondary);text-decoration:none;padding:8px 10px;border-radius:8px;white-space:nowrap;}
+  .links a:hover{background:var(--surface-2);color:var(--text-primary);}
+  .nav-cta{flex-shrink:0;}
 
-  section{padding:88px 0;}
-  section.tight{padding:64px 0;}
-  .eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--c1);font-weight:700;margin-bottom:10px;}
-  h1,h2,h3{text-wrap:balance;margin:0;font-weight:700;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:14.5px;font-weight:700;padding:12px 20px;border-radius:10px;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s;}
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--c1);color:#fff;box-shadow:0 6px 18px color-mix(in srgb,var(--c1) 35%,transparent);}
+  .btn-accent{background:var(--accent);color:#1b1300;box-shadow:0 6px 18px rgba(255,200,61,.35);}
+  .btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);}
+  .btn-secondary{background:var(--surface);color:var(--text-primary);border:1px solid var(--border);}
+  .btn-wa{background:#1faa53;color:#fff;}
+  .btn-sm{padding:9px 14px;font-size:13.5px;}
 
-  /* ================= PORTADA (editorial) ================= */
-  #portada{padding-top:64px;}
-  .hero{display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;}
-  .hero-photo{border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.16);}
-  .hero-photo img{aspect-ratio:14/9;object-fit:cover;object-position:center 25%;}
-  .hero h1{font-size:clamp(32px,4.2vw,48px);line-height:1.08;letter-spacing:-.01em;}
-  .hero .role{font-size:18px;color:var(--text-secondary);margin-top:14px;line-height:1.55;}
-  .hero .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
-  .badge{font-size:12.5px;font-weight:600;color:var(--text-secondary);background:var(--surface-2);border:1px solid var(--border);padding:6px 12px;border-radius:999px;}
+  section{padding:80px 0;}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--c1);font-weight:800;margin-bottom:12px;}
+  .sec-head{max-width:760px;margin-bottom:36px;}
+  .sec-head h2{font-size:clamp(28px,3.6vw,40px);line-height:1.12;}
+  .sec-head p{font-size:17px;color:var(--text-secondary);margin:12px 0 0;}
+  .center{text-align:center;margin-left:auto;margin-right:auto;}
 
-  .bio{margin-top:72px;display:grid;grid-template-columns:200px 1fr;gap:48px;}
-  .bio h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);}
-  .bio-content p{font-size:17px;color:var(--text-primary);margin:0 0 16px;max-width:62ch;}
-  .bio-content ul{margin:0 0 16px;padding-left:20px;max-width:62ch;}
-  .bio-content li{font-size:16.5px;margin-bottom:8px;}
-  blockquote.pull{font-size:22px;font-weight:600;line-height:1.4;color:var(--text-primary);border-left:3px solid var(--c1);padding-left:22px;margin:28px 0;max-width:58ch;font-style:normal;}
+  /* ---------- HERO ---------- */
+  .hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(1200px 500px at 85% -10%,#2a5ca8 0%,transparent 60%),radial-gradient(900px 500px at -10% 110%,#3b2a8a 0%,transparent 55%),linear-gradient(160deg,var(--ink) 0%,var(--ink-2) 100%);padding:72px 0 64px;}
+  .hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#000 0%,transparent 85%);pointer-events:none;}
+  .hero .wrap{position:relative;z-index:1;}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;}
+  .live{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:999px;margin-bottom:20px;}
+  .live .dot{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.7);animation:pulse 2s infinite;}
+  @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+  .hero h1{font-size:clamp(36px,5.4vw,62px);line-height:1.04;letter-spacing:-.03em;}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero .lead{font-size:clamp(17px,1.6vw,19.5px);color:rgba(255,255,255,.82);margin:20px 0 28px;max-width:54ch;}
+  .hero .ctas{display:flex;gap:12px;flex-wrap:wrap;}
 
-  .photo-strip{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
-  .photo-strip img{border-radius:12px;aspect-ratio:4/5;object-fit:cover;}
+  .meter-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:26px;backdrop-filter:blur(6px);}
+  .meter-card .label{font-size:13px;font-weight:700;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.06em;}
+  .meter-card .big{font-size:clamp(44px,6vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1;margin:8px 0 4px;}
+  .meter-card .big small{font-size:.38em;font-weight:700;color:rgba(255,255,255,.7);letter-spacing:0;}
+  .meter{position:relative;height:16px;border-radius:999px;background:rgba(255,255,255,.14);margin:18px 0 32px;}
+  .meter .fill{position:absolute;inset:0 auto 0 0;border-radius:999px;background:linear-gradient(90deg,#3ddc84,#2a9bf0);width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1);}
+  .meter .ideal{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--accent);}
+  .meter .ideal::after{content:attr(data-label);position:absolute;bottom:-24px;right:-2px;font-size:11.5px;font-weight:700;color:var(--accent);white-space:nowrap;}
+  .meter-foot{font-size:13.5px;color:rgba(255,255,255,.75);}
+  .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:20px;}
+  .kpi{background:rgba(0,0,0,.18);border-radius:12px;padding:14px 16px;}
+  .kpi .k{font-size:12.5px;color:rgba(255,255,255,.65);font-weight:600;}
+  .kpi .v{font-size:22px;font-weight:800;letter-spacing:-.01em;margin-top:2px;}
+  .kpi .v.warn{color:var(--accent);}
 
-  .quotes{margin-top:64px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:36px 40px;}
-  .quotes h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);margin-bottom:20px;}
-  .quotes .q{font-size:17px;color:var(--text-primary);margin:0 0 18px;padding-left:20px;border-left:2px solid var(--baseline);}
-  .quotes .q:last-child{margin-bottom:0;}
-  .quotes .q cite{display:block;font-size:13.5px;color:var(--text-muted);font-style:normal;margin-top:6px;}
+  .trust{background:var(--surface);border-bottom:1px solid var(--border);}
+  .trust .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:center;padding-top:18px;padding-bottom:18px;}
+  .trust span{font-size:13px;font-weight:700;color:var(--text-muted);letter-spacing:.04em;}
+  .trust b{font-size:14px;color:var(--text-secondary);font-weight:800;}
 
-  .invite{margin-top:64px;max-width:62ch;}
-  .invite p{font-size:16.5px;color:var(--text-secondary);}
-  .invite .signature{margin-top:24px;font-size:16px;font-weight:700;color:var(--text-primary);}
-  .invite .contact{font-size:14.5px;color:var(--text-muted);margin-top:4px;}
-  .scrolldown{display:inline-flex;align-items:center;gap:8px;margin-top:28px;font-size:14.5px;font-weight:700;color:var(--c1);text-decoration:none;}
+  /* ---------- PREGUNTAS ---------- */
+  .q-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;}
+  .q-card{grid-column:span 2;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(0,0,0,.03);}
+  .q-card.wide{grid-column:span 3;}
+  .q-card.full{grid-column:1/-1;}
+  .q-card .q{display:flex;gap:10px;align-items:flex-start;}
+  .q-card .q .qn{flex-shrink:0;width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--c1) 12%,transparent);color:var(--c1);display:grid;place-items:center;font-weight:800;font-size:13px;}
+  .q-card h3{font-size:18.5px;line-height:1.3;}
+  .q-card .ans{font-size:15px;color:var(--text-secondary);margin:12px 0 16px;}
+  .q-card .ans strong{color:var(--text-primary);}
+  .q-card .more{margin-top:auto;padding-top:14px;font-size:14px;font-weight:700;text-decoration:none;}
+  .hl{font-weight:800;color:var(--text-primary);}
+  .tag-bad{color:var(--critical);font-weight:800;}
+  .tag-ok{color:var(--success-text);font-weight:800;}
 
-  @media (max-width: 860px){
-    .hero{grid-template-columns:1fr;gap:32px;}
-    .bio{grid-template-columns:1fr;gap:16px;}
-    .photo-strip{grid-template-columns:repeat(3,1fr);gap:8px;}
-  }
+  .region-pick{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 6px;}
+  .region-pick select{font:inherit;font-size:16px;font-weight:700;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text-primary);}
+  .region-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0;}
+  .rs{background:var(--surface-2);border-radius:12px;padding:14px;}
+  .rs .k{font-size:12.5px;color:var(--text-muted);font-weight:700;}
+  .rs .v{font-size:22px;font-weight:800;letter-spacing:-.01em;}
 
-  /* ================= DL 1440 ================= */
-  #dl1440{background:var(--surface-2);}
-  #dl1440 .intro p{font-size:17px;color:var(--text-primary);max-width:70ch;margin:0 0 16px;}
-  #dl1440 h2.title{font-size:clamp(26px,3vw,34px);margin-bottom:18px;}
+  .bars{display:flex;flex-direction:column;gap:10px;}
+  .bar-row .top{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:5px;}
+  .bar-row .top .name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .bar-row .top .val{font-weight:800;white-space:nowrap;}
+  .track{position:relative;height:10px;border-radius:999px;background:var(--surface-2);overflow:visible;}
+  .track .f{position:absolute;inset:0 auto 0 0;border-radius:999px;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1);}
+  .track .mk{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--text-primary);opacity:.55;}
+  .legend{font-size:12.5px;color:var(--text-muted);margin-top:10px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
+  .legend i{display:inline-block;width:12px;height:2px;background:var(--text-primary);opacity:.55;vertical-align:middle;margin-right:5px;}
 
-  .principles{margin-top:48px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
-  .principle{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px;}
-  .principle .num{font-size:12px;font-weight:700;color:var(--c1);letter-spacing:.04em;}
-  .principle h3{font-size:15.5px;margin:4px 0 8px;}
-  .principle p{font-size:14px;color:var(--text-secondary);margin:0;line-height:1.55;}
+  .cols{display:flex;align-items:flex-end;gap:6px;height:150px;margin:8px 0 4px;}
+  .cols .c{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;}
+  .cols .c .b{width:100%;border-radius:6px 6px 2px 2px;background:var(--c1);height:0;transition:height 1s cubic-bezier(.2,.8,.2,1);min-height:2px;}
+  .cols .c.partial .b{background:repeating-linear-gradient(45deg,var(--c4),var(--c4) 4px,color-mix(in srgb,var(--c4) 60%,transparent) 4px,color-mix(in srgb,var(--c4) 60%,transparent) 8px);}
+  .cols .c span{font-size:11px;color:var(--text-muted);font-weight:700;}
 
-  .defs{margin-top:56px;}
-  .defs h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);margin-bottom:20px;}
-  .def-list{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--border);}
-  .def-row{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--border);}
-  .def-row dt{font-size:15px;font-weight:700;color:var(--text-primary);}
-  .def-row dd{margin:0;font-size:14.5px;color:var(--text-secondary);line-height:1.6;}
-  .source-note{margin-top:32px;font-size:12.5px;color:var(--text-muted);}
+  .bigstat{font-size:clamp(34px,4vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:10px 0 4px;}
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0;}
+  .vs .rs .v{font-size:20px;}
 
-  @media (max-width:860px){
-    .principles{grid-template-columns:1fr;}
-    .def-row{grid-template-columns:1fr;gap:6px;}
-  }
+  .proj{display:flex;flex-direction:column;gap:14px;}
+  .proj .p .t{font-size:14px;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .proj .p .m{display:grid;grid-template-columns:minmax(0,1fr) auto;font-size:12.5px;color:var(--text-muted);margin:3px 0 6px;gap:10px;}
+  .proj .p .m span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .proj .p .m span:last-child{white-space:nowrap;}
 
-  /* ================= TABLERO (utilitario) ================= */
-  #tablero .head-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px;}
-  #tablero h2.title{font-size:clamp(24px,3vw,30px);}
-  #tablero .subtitle{font-size:15px;color:var(--text-secondary);margin-top:6px;max-width:60ch;}
-  .btn{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;padding:10px 18px;border-radius:8px;text-decoration:none;white-space:nowrap;}
-  .btn-primary{background:var(--c1);color:#fff;}
-  .btn-secondary{background:var(--surface);border:1px solid var(--border);color:var(--text-primary);}
-
-  .iframe-wrap{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--surface);}
+  /* ---------- TABLERO ---------- */
+  #tablero{background:var(--surface-2);}
+  .tab-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px;}
+  .iframe-wrap{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--surface);box-shadow:0 20px 50px rgba(0,0,0,.08);}
   .iframe-wrap iframe{display:block;width:100%;height:min(85vh,900px);border:0;background:var(--page);}
-  .fullscreen-link{display:block;text-align:center;padding:14px;font-size:13px;font-weight:600;color:var(--text-secondary);border-top:1px solid var(--border);text-decoration:none;}
-  .fullscreen-link:hover{color:var(--c1);}
+  .callout{margin-top:22px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(135deg,var(--ink),var(--ink-2));color:#fff;border-radius:var(--radius);padding:22px 26px;}
+  .callout h3{font-size:19px;}
+  .callout p{margin:4px 0 0;color:rgba(255,255,255,.78);font-size:15px;max-width:62ch;}
 
-  .institutional-note{margin-top:32px;padding-top:24px;border-top:1px solid var(--border);}
-  .institutional-note h3{font-size:14.5px;font-weight:700;margin-bottom:6px;}
-  .institutional-note p{font-size:14px;color:var(--text-secondary);margin:0;max-width:70ch;line-height:1.6;}
-  .institutional-note a{font-weight:600;}
-
-  /* ================= REPORTES ================= */
-  #reportes{background:var(--surface-2);}
-  .sec-head h2.title{font-size:clamp(24px,3vw,30px);}
-  .sec-head .subtitle{font-size:15.5px;color:var(--text-secondary);margin-top:8px;max-width:64ch;}
-  .rep-tools{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 18px;}
-  .rep-tools input,.rep-tools select{font:inherit;font-size:14px;padding:10px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text-primary);}
+  /* ---------- REPORTES ---------- */
+  .rep-tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px;}
+  .rep-tools input,.rep-tools select{font:inherit;font-size:14.5px;padding:11px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text-primary);}
   .rep-tools input{flex:1;min-width:220px;}
   .rep-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;}
-  .rep-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:8px;}
+  .rep-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;display:flex;flex-direction:column;gap:8px;}
   .rep-card .meta{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--text-muted);font-weight:600;}
-  .rep-card .tag{font-size:11px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--c1) 14%,transparent);color:var(--c1);}
-  .rep-card h3{font-size:16px;line-height:1.35;}
-  .rep-card p{font-size:14px;color:var(--text-secondary);margin:0;line-height:1.55;}
+  .rep-card .tag{font-size:11px;font-weight:800;letter-spacing:.04em;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--c1) 14%,transparent);color:var(--c1);}
+  .rep-card h3{font-size:16.5px;line-height:1.35;}
+  .rep-card p{font-size:14px;color:var(--text-secondary);margin:0;}
   .rep-card .acciones{margin-top:auto;padding-top:8px;display:flex;gap:8px;}
-  .rep-empty{padding:36px;text-align:center;color:var(--text-secondary);background:var(--surface);border:1px dashed var(--baseline);border-radius:12px;font-size:15px;}
+  .rep-empty{grid-column:1/-1;padding:30px;text-align:center;color:var(--text-secondary);background:var(--surface);border:1px dashed var(--baseline);border-radius:var(--radius);font-size:15.5px;}
 
-  /* ================= SERVICIOS ================= */
-  .services{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
-  .service{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:26px 24px;display:flex;flex-direction:column;}
-  .service .ico{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c1) 14%,transparent);color:var(--c1);font-size:20px;margin-bottom:14px;}
-  .service h3{font-size:17px;margin-bottom:8px;}
-  .service p{font-size:14.5px;color:var(--text-secondary);margin:0 0 12px;line-height:1.6;}
-  .service ul{margin:0 0 16px;padding-left:18px;font-size:14px;color:var(--text-secondary);line-height:1.7;}
-  .service .cta{margin-top:auto;font-size:14px;font-weight:700;text-decoration:none;}
-  .audience{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13.5px;color:var(--text-secondary);}
-  .steps{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:paso;}
-  .step{border-top:2px solid var(--c1);padding-top:14px;}
-  .step::before{counter-increment:paso;content:"0" counter(paso);font-size:12px;font-weight:700;color:var(--c1);letter-spacing:.04em;}
-  .step h4{margin:4px 0 6px;font-size:15px;}
-  .step p{margin:0;font-size:14px;color:var(--text-secondary);line-height:1.55;}
+  /* ---------- SERVICIOS ---------- */
+  #servicios{background:var(--surface);}
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .service{position:relative;background:var(--page);border:1px solid var(--border);border-radius:var(--radius);padding:28px 26px;display:flex;flex-direction:column;}
+  .service.featured{background:linear-gradient(160deg,var(--ink),var(--ink-2));color:#fff;border-color:transparent;box-shadow:0 24px 50px rgba(10,27,51,.25);}
+  .service.featured p,.service.featured li{color:rgba(255,255,255,.8);}
+  .service .pill{position:absolute;top:18px;right:18px;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--accent);color:#1b1300;padding:4px 10px;border-radius:999px;}
+  .service .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c1) 14%,transparent);color:var(--c1);font-size:22px;margin-bottom:16px;}
+  .service.featured .ico{background:rgba(255,255,255,.12);color:#fff;}
+  .service h3{font-size:20px;margin-bottom:8px;}
+  .service p{font-size:15px;color:var(--text-secondary);margin:0 0 14px;}
+  .service ul{list-style:none;margin:0 0 20px;padding:0;font-size:14.5px;color:var(--text-secondary);display:flex;flex-direction:column;gap:8px;}
+  .service li{display:flex;gap:9px;}
+  .service li::before{content:"✓";font-weight:800;color:var(--c3);}
+  .service .btn{margin-top:auto;}
+  .for{margin-top:30px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-size:14px;color:var(--text-secondary);}
+  .chip{font-size:13px;font-weight:700;color:var(--text-secondary);background:var(--surface-2);border:1px solid var(--border);padding:7px 13px;border-radius:999px;}
+  .steps{margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:paso;}
+  .step{position:relative;padding:18px 18px 18px 62px;background:var(--page);border:1px solid var(--border);border-radius:14px;}
+  .step::before{counter-increment:paso;content:counter(paso);position:absolute;left:18px;top:18px;width:30px;height:30px;border-radius:50%;background:var(--c1);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;}
+  .step h4{font-size:15.5px;margin-bottom:4px;}
+  .step p{margin:0;font-size:14px;color:var(--text-secondary);}
 
-  /* ================= CONTACTO ================= */
-  #contacto{background:var(--surface-2);}
-  .contact-grid{margin-top:32px;display:grid;grid-template-columns:1.3fr .7fr;gap:32px;align-items:start;}
-  form.contact-form{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  /* ---------- SOBRE MÍ ---------- */
+  .about{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center;}
+  .about-photos{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:10px;height:440px;}
+  .about-photos img{width:100%;height:100%;object-fit:cover;border-radius:14px;}
+  .about-photos img:first-child{grid-row:1/3;object-position:center 25%;}
+  .about h2{font-size:clamp(28px,3.4vw,38px);}
+  .about .role{font-size:17px;color:var(--text-secondary);margin:12px 0 18px;}
+  .xp{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px;}
+  .fact{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;}
+  .fact b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;}
+  .fact span{font-size:13px;color:var(--text-muted);font-weight:600;}
+  blockquote{margin:0;padding:16px 20px;border-left:4px solid var(--c1);background:var(--surface);border-radius:0 12px 12px 0;font-size:16.5px;font-weight:600;line-height:1.5;}
+
+  /* ---------- NORMATIVA ---------- */
+  #normativa{background:var(--surface-2);}
+  .flow{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:8px 0 26px;}
+  .flow .st{position:relative;background:var(--surface);border:1px solid var(--border);padding:18px 14px 16px;}
+  .flow .st:first-child{border-radius:14px 0 0 14px;}
+  .flow .st:last-child{border-radius:0 14px 14px 0;}
+  .flow .st+.st{border-left:0;}
+  .flow .st b{display:block;font-size:12px;color:var(--c1);letter-spacing:.06em;text-transform:uppercase;}
+  .flow .st h4{font-size:17px;margin:2px 0 6px;}
+  .flow .st p{margin:0;font-size:13.5px;color:var(--text-secondary);line-height:1.5;}
+  .flow .st.key{background:color-mix(in srgb,var(--c1) 10%,var(--surface));border-color:color-mix(in srgb,var(--c1) 40%,transparent);}
+  details.more-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:0 22px;margin-top:12px;}
+  details.more-box summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:800;font-size:16px;display:flex;justify-content:space-between;align-items:center;}
+  details.more-box summary::after{content:"+";font-size:22px;color:var(--c1);}
+  details.more-box[open] summary::after{content:"–";}
+  details.more-box .inner{padding-bottom:22px;}
+  .intro p{font-size:15.5px;color:var(--text-secondary);margin:0 0 12px;max-width:80ch;}
+  .principles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+  .principle{background:var(--page);border:1px solid var(--border);border-radius:12px;padding:16px 18px;}
+  .principle .num{font-size:12px;font-weight:800;color:var(--c1);}
+  .principle h3{font-size:15px;margin:2px 0 6px;}
+  .principle p{font-size:13.5px;color:var(--text-secondary);margin:0;}
+  .source-note{font-size:12.5px;color:var(--text-muted);margin-top:14px;}
+
+  /* ---------- CONTACTO ---------- */
+  #contacto{background:linear-gradient(160deg,var(--ink),var(--ink-2));color:#fff;}
+  #contacto .eyebrow{color:var(--accent);}
+  #contacto .sec-head p{color:rgba(255,255,255,.78);}
+  .contact-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:28px;align-items:start;}
+  form.contact-form{background:var(--surface);color:var(--text-primary);border-radius:20px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px;box-shadow:0 30px 60px rgba(0,0,0,.25);}
   .field{display:flex;flex-direction:column;gap:6px;}
   .field.full{grid-column:1/-1;}
   .field label{font-size:13px;font-weight:700;color:var(--text-secondary);}
-  .field input,.field select,.field textarea{font:inherit;font-size:15px;padding:11px 13px;border-radius:8px;border:1px solid var(--border);background:var(--page);color:var(--text-primary);}
-  .field textarea{min-height:130px;resize:vertical;}
+  .field input,.field select,.field textarea{font:inherit;font-size:15px;padding:12px 13px;border-radius:10px;border:1px solid var(--border);background:var(--page);color:var(--text-primary);}
+  .field textarea{min-height:120px;resize:vertical;}
   .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--c1);outline-offset:1px;}
   .form-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;}
-  .form-foot small{color:var(--text-muted);font-size:12.5px;max-width:46ch;}
-  button.btn{border:0;cursor:pointer;font-family:inherit;}
-  .form-status{grid-column:1/-1;font-size:14px;font-weight:600;display:none;}
+  .form-foot small{color:var(--text-muted);font-size:12.5px;}
+  .form-status{grid-column:1/-1;font-size:14px;font-weight:700;display:none;}
   .form-status.ok{display:block;color:var(--success-text);}
   .form-status.err{display:block;color:var(--critical);}
   .hp{position:absolute;left:-9999px;}
-  .contact-side{display:flex;flex-direction:column;gap:14px;}
-  .contact-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;}
-  .contact-card h3{font-size:15px;margin-bottom:6px;}
-  .contact-card p{font-size:14px;color:var(--text-secondary);margin:0 0 12px;}
-  .btn-wa{background:#1faa53;color:#fff;}
+  .contact-side{display:flex;flex-direction:column;gap:12px;}
+  .contact-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:20px;}
+  .contact-card h3{font-size:16px;margin-bottom:4px;}
+  .contact-card p{font-size:14px;color:rgba(255,255,255,.75);margin:0 0 12px;}
+  .contact-card .btn{width:100%;}
+  .contact-card .btn-secondary{background:rgba(255,255,255,.95);color:#0b0b0b;}
 
-  @media (max-width:860px){
+  footer.sitefoot{padding:28px 0 90px;text-align:center;font-size:13px;color:var(--text-muted);}
+  .wa-float{position:fixed;right:18px;bottom:18px;z-index:70;width:58px;height:58px;border-radius:50%;background:#1faa53;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);text-decoration:none;transition:transform .15s;}
+  .wa-float:hover{transform:scale(1.07);}
+  .wa-float svg{width:30px;height:30px;}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.meter .fill,.track .f,.cols .c .b{transition:none}}
+
+  @media (max-width:980px){
+    .hero-grid,.about,.contact-grid{grid-template-columns:1fr;}
+    .q-card,.q-card.wide{grid-column:1/-1;}
     .services{grid-template-columns:1fr;}
     .steps{grid-template-columns:1fr 1fr;}
-    .contact-grid{grid-template-columns:1fr;}
-    form.contact-form{grid-template-columns:1fr;}
-    nav.topnav .links{gap:14px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;}
-    nav.topnav .brand{display:none;}
+    .flow{grid-template-columns:repeat(3,1fr);}
+    .flow .st{border-radius:0!important;border-left:1px solid var(--border)!important;}
+    .about-photos{height:320px;}
   }
-
-  footer.sitefoot{padding:40px 0 64px;text-align:center;font-size:12.5px;color:var(--text-muted);}
+  @media (max-width:640px){
+    section{padding:56px 0;}
+    .hero{padding:44px 0 40px;}
+    .brand .txt{display:none;}
+    .nav-cta{display:none;}
+    .links a{padding:8px 7px;font-size:13.5px;}
+    .region-stats{grid-template-columns:1fr 1fr;}
+    .region-stats .rs:last-child{grid-column:1/-1;}
+    .steps{grid-template-columns:1fr;}
+    .flow{grid-template-columns:1fr 1fr;}
+    .principles{grid-template-columns:1fr;}
+    form.contact-form{grid-template-columns:1fr;padding:20px;}
+    .facts{grid-template-columns:repeat(3,1fr);}
+    .fact b{font-size:20px;}
+    .kpi .v,.rs .v{font-size:18px;white-space:nowrap;}
+    .kpi{padding:12px;}
+    .meter-card{padding:20px;}
+  }
 </style>
 </head>
 <body>
 
 <nav class="topnav">
   <div class="wrap">
-    <a class="brand" href="#portada">Daniel Vidarte García</a>
+    <a class="brand" href="#inicio"><span class="logo">DV</span><span class="txt">Daniel Vidarte García</span></a>
     <div class="links">
-      <a href="#portada">Portada</a>
-      <a href="#dl1440">DL 1440</a>
+      <a href="#preguntas">Preguntas</a>
       <a href="#tablero">Tablero</a>
       <a href="#reportes">Reportes</a>
       <a href="#servicios">Servicios</a>
+      <a href="#sobre-mi">Sobre mí</a>
       <a href="#contacto">Contacto</a>
     </div>
+    <a class="btn btn-primary btn-sm nav-cta" href="#contacto">Cotizar un tablero</a>
   </div>
 </nav>
 
-<!-- ============================================================ -->
-<!-- SECCIÓN 1 — PORTADA                                          -->
-<!-- ============================================================ -->
-<section id="portada">
+<!-- ============================ HERO ============================ -->
+<header class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="live"><span class="dot"></span><span id="liveTxt">Datos oficiales del MEF · se actualizan cada semana</span></div>
+      <h1>¿En qué se está gastando <em>tu dinero</em>?</h1>
+      <p class="lead">Seguimiento independiente del presupuesto público del Perú: cuánto tiene tu región, cuánto se ha gastado de verdad y cómo van las obras más grandes. Con datos oficiales, en lenguaje claro.</p>
+      <div class="ctas">
+        <a class="btn btn-accent" href="#preguntas">Ver las respuestas ↓</a>
+        <a class="btn btn-ghost" href="#tablero">Explorar el tablero</a>
+      </div>
+    </div>
+    <div class="meter-card" aria-live="polite">
+      <div class="label">Presupuesto <span data-anio>2026</span> ejecutado</div>
+      <div class="big num"><span id="hPct">—</span><small> del total</small></div>
+      <div class="meter"><div class="fill" id="hFill"></div><div class="ideal" id="hIdeal" data-label="ritmo ideal"></div></div>
+      <div class="meter-foot" id="hFoot">Cargando cifras del MEF…</div>
+      <div class="kpis">
+        <div class="kpi"><div class="k">Presupuesto total (PIM)</div><div class="v num" id="hPim">—</div></div>
+        <div class="kpi"><div class="k">Ya gastado (devengado)</div><div class="v num" id="hDev">—</div></div>
+        <div class="kpi"><div class="k">Falta gastar</div><div class="v num warn" id="hFalta">—</div></div>
+        <div class="kpi"><div class="k">Días para cerrar el año</div><div class="v num" id="hDias">—</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="trust">
   <div class="wrap">
-    <div class="hero">
-      <div>
-        <div class="eyebrow">Presupuesto Público · Perú</div>
-        <h1>Daniel Vidarte García</h1>
-        <p class="role">Bachiller en Economía, apasionado por el análisis de políticas públicas basado en evidencia y el uso intensivo de datos, con foco en la mejora de procesos mediante automatización y nuevas tecnologías.</p>
-        <div class="badges">
-          <span class="badge">Bachiller en Economía — UNPRG</span>
-          <span class="badge">Becario I CEU — MEF / +Líderes</span>
-          <span class="badge">Becario LXX — BCRP</span>
-          <span class="badge">Becario XII — Sunass</span>
+    <span>EXPERIENCIA EN</span>
+    <b>MEF</b><b>BCRP</b><b>PRODUCE</b><b>MIDAGRI</b><b>MIDIS</b><b>Sunass</b><b>GORE Lambayeque</b><b>Municipalidad de Chiclayo</b>
+  </div>
+</div>
+
+<!-- ============================ PREGUNTAS ============================ -->
+<section id="preguntas">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Preguntas ciudadanas</div>
+      <h2>Lo que todos se preguntan sobre el gasto público, respondido con datos</h2>
+      <p>Cifras calculadas automáticamente con la Consulta Amigable del MEF. <span id="qCorte"></span></p>
+    </div>
+
+    <div class="q-grid">
+      <!-- Q: mi región -->
+      <article class="q-card wide reveal">
+        <div class="q"><span class="qn">1</span><h3>¿Cuánto le toca a mi región y cuánto ya se gastó?</h3></div>
+        <div class="region-pick"><label for="selDep" class="hl">Elige tu región:</label><select id="selDep"></select></div>
+        <div class="region-stats">
+          <div class="rs"><div class="k">Presupuesto</div><div class="v num" id="rPim">—</div></div>
+          <div class="rs"><div class="k">Gastado</div><div class="v num" id="rDev">—</div></div>
+          <div class="rs"><div class="k">Avance</div><div class="v num" id="rPct">—</div></div>
         </div>
-      </div>
-      <div class="hero-photo">
-        <img src="assets/daniel-lideres-mef.jpg" alt="Daniel Vidarte García presentando en el I Curso de Extensión Universitaria (+Líderes) del Ministerio de Economía y Finanzas">
-      </div>
-    </div>
+        <p class="ans" id="rTxt"></p>
+        <div class="bars" id="rNiv"></div>
+        <a class="more" href="#tablero">Ver el detalle por región en el tablero →</a>
+      </article>
 
-    <div class="bio">
-      <h2>Trayectoria</h2>
-      <div class="bio-content">
-        <ul>
-          <li>Bachiller en Economía por la <strong>Universidad Nacional Pedro Ruiz Gallo</strong>.</li>
-          <li>Becario del <strong>I CEU</strong> del Ministerio de Economía y Finanzas (MEF), +Líderes.</li>
-          <li>Becario del <strong>LXX Curso de Extensión de Economía Avanzada</strong> del Banco Central de Reserva del Perú (BCRP).</li>
-          <li>Becario del <strong>XII Curso de Extensión Universitaria</strong> de la Superintendencia Nacional de Servicios de Saneamiento (Sunass).</li>
-          <li>Experiencia laboral en el <strong>Ministerio de Economía y Finanzas</strong>, <strong>Ministerio de la Producción</strong>, <strong>Ministerio de Desarrollo Agrario y Riego</strong> y el <strong>Ministerio de Desarrollo e Inclusión Social</strong>; así como en el <strong>GORE de Lambayeque</strong> y la <strong>Municipalidad Provincial de Chiclayo</strong>.</li>
-        </ul>
+      <!-- Q: está gastando -->
+      <article class="q-card wide reveal">
+        <div class="q"><span class="qn">2</span><h3>¿Mi municipalidad o gobierno regional está gastando su presupuesto?</h3></div>
+        <p class="ans" id="nTxt"></p>
+        <div class="bars" id="nBars"></div>
+        <div class="legend"><span><i></i>Ritmo ideal a la fecha</span></div>
+        <p class="ans" id="dTxt" style="margin-top:18px;margin-bottom:8px"></p>
+        <div class="bars" id="dBars"></div>
+        <a class="more" href="#tablero">Comparar todas las regiones →</a>
+      </article>
 
-        <p style="margin-top:32px;font-weight:700;">Pero me define mejor...</p>
-        <p>Apasionado por el análisis de políticas públicas basado en evidencia y el uso intensivo de datos, con un enfoque en la mejora de procesos mediante la automatización y el aprovechamiento de las nuevas tecnologías.</p>
+      <!-- Q: diciembre -->
+      <article class="q-card reveal">
+        <div class="q"><span class="qn">3</span><h3>¿Por qué todo se gasta corriendo en diciembre?</h3></div>
+        <p class="ans" id="mTxt"></p>
+        <div class="cols" id="mCols"></div>
+        <div class="legend" id="mLeg"></div>
+      </article>
 
-        <blockquote class="pull">"Creo firmemente que un economista con un perfil técnico, respaldado por un equipo sólido, puede mantenerse firme ante los vaivenes políticos del Perú y aportar soluciones basadas en evidencia para construir un país con mejores condiciones para todos."</blockquote>
-      </div>
-    </div>
+      <!-- Q: plata sin usar -->
+      <article class="q-card reveal">
+        <div class="q"><span class="qn">4</span><h3>¿Por qué se devuelve plata a fin de año?</h3></div>
+        <div class="bigstat num" id="fBig">—</div>
+        <p class="ans" id="fTxt"></p>
+        <div class="vs">
+          <div class="rs"><div class="k">Gasto diario promedio</div><div class="v num" id="fAvg">—</div></div>
+          <div class="rs"><div class="k">Necesario por día</div><div class="v num tag-bad" id="fNeed">—</div></div>
+        </div>
+      </article>
 
-    <div class="photo-strip">
-      <img src="assets/daniel-bcrp.jpg" alt="Daniel Vidarte García en el Banco Central de Reserva del Perú">
-      <img src="assets/daniel-pizarra.jpg" alt="Daniel Vidarte García desarrollando modelos económicos en una pizarra">
-      <img src="assets/daniel-equipo.jpg" alt="Daniel Vidarte García trabajando en equipo sobre un análisis de datos">
-    </div>
+      <!-- Q: en qué se gasta -->
+      <article class="q-card reveal">
+        <div class="q"><span class="qn">5</span><h3>¿En qué se gasta más: salud, educación, seguridad…?</h3></div>
+        <p class="ans" id="fnTxt"></p>
+        <div class="bars" id="fnBars"></div>
+      </article>
 
-    <div class="quotes">
-      <h2>Frases favoritas</h2>
-      <p class="q">"Si he logrado ver más lejos ha sido porque he subido a hombros de gigantes."<cite>— I. Newton</cite></p>
-      <p class="q">"Acts demolish their alternatives, that is the paradox. We can't know what lies at the end of the road not taken."<cite>— Mastering 'Metrics</cite></p>
-    </div>
-
-    <div class="invite">
-      <p>Este tablero ha sido diseñado para proporcionar una visión más detallada y flexible de la información disponible en la <strong>Consulta Amigable del Ministerio de Economía y Finanzas (MEF)</strong> del Perú. A diferencia de la plataforma original, aquí podrás aplicar múltiples filtros simultáneamente para analizar los datos de manera más eficiente y precisa.</p>
-      <p><strong>¿Qué encontrarás en este tablero?</strong> Información sobre el presupuesto asignado, modificado y ejecutado por distintas entidades del Estado; datos desagregados por nivel de gobierno, sector, pliego, ejecutora, tipo de gasto y función; e indicadores clave de avance y ejecución presupuestal.</p>
-      <p><strong>¿Cuál es el objetivo?</strong> Facilitar el acceso y entendimiento del presupuesto público, con una herramienta más intuitiva para analizar los datos: ágil para investigadores, analistas y cualquier persona interesada en este fascinante tema.</p>
-      <p>Te invito a explorar los datos y utilizar los filtros disponibles según tus necesidades. ¡Disfrútalo! Si tienes alguna sugerencia, recomendación o iniciativa sobre este tema, no dudes en escribirme. Estaré encantado de seguir explorando más iniciativas.</p>
-      <a class="scrolldown" href="#tablero">Ir directo al tablero ↓</a>
-      <div class="signature">Atte. Daniel V.</div>
-      <div class="contact"><a href="mailto:daniel@vidartegarcia.com">daniel@vidartegarcia.com</a></div>
+      <!-- Q: obras -->
+      <article class="q-card full reveal">
+        <div class="q"><span class="qn">6</span><h3>¿Cómo van las obras más grandes del país?</h3></div>
+        <p class="ans" id="pTxt"></p>
+        <div class="proj" id="pList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px 28px"></div>
+        <a class="more" href="#tablero">Ver las 60 inversiones más grandes →</a>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- ============================================================ -->
-<!-- SECCIÓN 2 — DL 1440                                          -->
-<!-- ============================================================ -->
-<section id="dl1440">
+<!-- ============================ TABLERO ============================ -->
+<section id="tablero">
   <div class="wrap">
-    <div class="eyebrow">Marco normativo</div>
-    <h2 class="title">¿Por qué importa el Decreto Legislativo N° 1440?</h2>
-    <div class="intro">
+    <div class="tab-head reveal">
+      <div class="sec-head" style="margin-bottom:0">
+        <div class="eyebrow">Tablero interactivo</div>
+        <h2>Explora tú mismo los datos</h2>
+        <p>Filtra por nivel de gobierno, mes, sector, función, departamento y proyecto. Más flexible que la Consulta Amigable.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn-secondary" id="pbiLink" href="#" target="_blank" rel="noopener">Análisis en Power BI ↗</a>
+        <a class="btn btn-primary" href="tablero/index.html" target="_blank" rel="noopener">Pantalla completa ↗</a>
+      </div>
+    </div>
+    <div class="iframe-wrap reveal">
+      <iframe id="tableroFrame" src="tablero/index.html" title="Tablero de ejecución presupuestal" loading="lazy"></iframe>
+    </div>
+    <div class="callout reveal">
+      <div>
+        <h3>¿Quieres este tablero con los datos de tu entidad?</h3>
+        <p>Lo adapto a tu gobierno regional, municipalidad o programa, con tu identidad y actualización automática.</p>
+      </div>
+      <a class="btn btn-accent" href="#contacto" data-servicio="Construcción de tablero">Quiero mi tablero →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ REPORTES ============================ -->
+<section id="reportes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Reportes</div>
+      <h2>Reportes de seguimiento para descargar</h2>
+      <p>Cortes mensuales, análisis por sector, región y proyectos de inversión. Descarga libre.</p>
+    </div>
+    <div class="rep-tools">
+      <input id="repBuscar" type="search" placeholder="Buscar reporte…" aria-label="Buscar reporte">
+      <select id="repTipo" aria-label="Filtrar por tipo"><option value="">Todos los formatos</option></select>
+    </div>
+    <div id="repLista" class="rep-list" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============================ SERVICIOS ============================ -->
+<section id="servicios">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <div class="eyebrow">Servicios</div>
+      <h2>Convierte tu presupuesto en decisiones</h2>
+      <p>Para que sepas cada semana dónde se traba el gasto y qué hacer al respecto, antes de que llegue diciembre.</p>
+    </div>
+
+    <div class="services">
+      <div class="service reveal">
+        <div class="ico" aria-hidden="true">◎</div>
+        <h3>Análisis presupuestal</h3>
+        <p>Diagnóstico de la ejecución de tu entidad, sector o región, con recomendaciones accionables.</p>
+        <ul>
+          <li>Avance real vs. ritmo esperado</li>
+          <li>Cuellos de botella por genérica, fuente y proyecto</li>
+          <li>Comparación con entidades similares</li>
+          <li>Informe ejecutivo y presentación</li>
+        </ul>
+        <a class="btn btn-secondary" href="#contacto" data-servicio="Análisis presupuestal a medida">Solicitar análisis</a>
+      </div>
+      <div class="service featured reveal">
+        <span class="pill">Más pedido</span>
+        <div class="ico" aria-hidden="true">▦</div>
+        <h3>Tableros de seguimiento</h3>
+        <p>Un tablero como el de esta página, con los datos y la identidad de tu institución.</p>
+        <ul>
+          <li>Web o Power BI, listo para compartir</li>
+          <li>Datos del MEF actualizados solos, sin trabajo manual</li>
+          <li>Semáforos y alertas de baja ejecución</li>
+          <li>Capacitación y mantenimiento incluidos</li>
+        </ul>
+        <a class="btn btn-accent" href="#contacto" data-servicio="Construcción de tablero">Cotizar tablero</a>
+      </div>
+      <div class="service reveal">
+        <div class="ico" aria-hidden="true">✉</div>
+        <h3>Reportes periódicos</h3>
+        <p>Boletín semanal o mensual sobre las entidades, proyectos o territorios que te interesan.</p>
+        <ul>
+          <li>Alertas de obras con bajo avance</li>
+          <li>Ranking de entidades y evolución mensual</li>
+          <li>Bases de datos limpias en Excel</li>
+          <li>Para despachos, consejeros, ONG y medios</li>
+        </ul>
+        <a class="btn btn-secondary" href="#contacto" data-servicio="Reportes periódicos">Suscribirme</a>
+      </div>
+    </div>
+
+    <div class="for reveal">
+      <strong>Ideal para:</strong>
+      <span class="chip">Gobiernos regionales</span><span class="chip">Municipalidades</span><span class="chip">Ministerios y programas</span><span class="chip">Despachos congresales</span><span class="chip">ONG y cooperación</span><span class="chip">Medios y consultoras</span>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal"><h4>Conversamos</h4><p>Me cuentas qué necesitas seguir y para quién.</p></div>
+      <div class="step reveal"><h4>Propuesta</h4><p>Alcance, plazos y costo en un documento corto.</p></div>
+      <div class="step reveal"><h4>Construcción</h4><p>Desarrollo el análisis o tablero contigo.</p></div>
+      <div class="step reveal"><h4>Entrega y soporte</h4><p>Capacito a tu equipo y lo mantengo al día.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SOBRE MÍ ============================ -->
+<section id="sobre-mi">
+  <div class="wrap about">
+    <div class="about-photos reveal">
+      <img src="assets/daniel-lideres-mef.jpg" alt="Daniel Vidarte García presentando en el I Curso de Extensión Universitaria (+Líderes) del Ministerio de Economía y Finanzas">
+      <img src="assets/daniel-bcrp.jpg" alt="Daniel Vidarte García en el Banco Central de Reserva del Perú">
+      <img src="assets/daniel-pizarra.jpg" alt="Daniel Vidarte García desarrollando modelos económicos en una pizarra">
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">Sobre mí</div>
+      <h2>Daniel Vidarte García</h2>
+      <p class="role">Economista (UNPRG) especializado en presupuesto público, análisis de políticas basado en evidencia y automatización de datos. He trabajado dentro del Estado, así que conozco cómo se ejecuta el gasto desde adentro.</p>
+      <div class="facts">
+        <div class="fact"><b>4</b><span>ministerios</span></div>
+        <div class="fact"><b>3</b><span>niveles de gobierno</span></div>
+        <div class="fact"><b>3</b><span>becas MEF · BCRP · Sunass</span></div>
+      </div>
+      <div class="xp">
+        <span class="chip">Becario I CEU — MEF / +Líderes</span>
+        <span class="chip">Becario LXX — BCRP</span>
+        <span class="chip">Becario XII — Sunass</span>
+        <span class="chip">MEF · PRODUCE · MIDAGRI · MIDIS</span>
+        <span class="chip">GORE Lambayeque</span>
+        <span class="chip">Municipalidad Provincial de Chiclayo</span>
+      </div>
+      <blockquote>"Un economista con un perfil técnico, respaldado por un equipo sólido, puede mantenerse firme ante los vaivenes políticos y aportar soluciones basadas en evidencia."</blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ NORMATIVA ============================ -->
+<section id="normativa">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Para entender las cifras · DL 1440</div>
+      <h2>Las 6 etapas del gasto público</h2>
+      <p>El Decreto Legislativo N° 1440 define cómo se ejecuta el presupuesto. El dato clave es el <strong>devengado</strong>: el momento en que el Estado reconoce que el bien o servicio ya se entregó.</p>
+    </div>
+    <div class="flow reveal">
+      <div class="st"><b>Paso 1</b><h4>PIA</h4><p>Presupuesto de apertura aprobado al inicio del año.</p></div>
+      <div class="st"><b>Paso 2</b><h4>PIM</h4><p>Presupuesto modificado: el PIA más ampliaciones y recortes.</p></div>
+      <div class="st"><b>Paso 3</b><h4>Certificado</h4><p>Se reserva el dinero para un gasto específico.</p></div>
+      <div class="st"><b>Paso 4</b><h4>Compromiso</h4><p>Se firma el contrato o se acuerda el gasto.</p></div>
+      <div class="st key"><b>Paso 5 · clave</b><h4>Devengado</h4><p>Se reconoce la deuda: el servicio u obra ya se entregó.</p></div>
+      <div class="st"><b>Paso 6</b><h4>Girado</h4><p>Se paga al proveedor.</p></div>
+    </div>
+    <details class="more-box">
+      <summary>¿Por qué importa el DL 1440? Ver sus 16 principios</summary>
+      <div class="inner">
+        <div class="intro">
       <p>El <strong>Decreto Legislativo N° 1440</strong> regula el <strong>Sistema Nacional de Presupuesto Público</strong>, uno de los sistemas que integran la Administración Financiera del Sector Público peruano (junto con Tesorería, Endeudamiento y Contabilidad Pública). Fue emitido en 2018 bajo delegación de facultades del Congreso y <strong>derogó la Ley N° 28411</strong>, vigente desde 2004. Entró en vigor el 1 de enero de 2019.</p>
       <p>Su importancia radica en que es la norma que define, para los tres niveles de gobierno (Nacional, Regional, Local) y para los organismos constitucionalmente autónomos, universidades públicas, FONAFE y EsSalud, <strong>cómo se programa, formula, aprueba, ejecuta, modifica y evalúa el presupuesto público</strong>. Modernizó el sistema anterior incorporando la programación presupuestaria multianual y fortaleciendo el Presupuesto por Resultados (PpR).</p>
       <p>Para cualquier ejercicio de seguimiento presupuestal —como el tablero de esta página— el DL 1440 es la referencia normativa base: fija el vocabulario oficial (crédito presupuestario, compromiso, devengado, pago) y los principios que cualquier análisis del gasto público peruano debe respetar.</p>
     </div>
-
-    <h2 style="margin-top:56px;">Artículo 2 — Principios del Sistema Nacional de Presupuesto Público</h2>
-    <div class="principles">
+        <div class="principles">
       <div class="principle"><div class="num">01</div><h3>Equilibrio presupuestario</h3><p>El Presupuesto del Sector Público está constituido por los créditos presupuestarios que representan el equilibrio entre la previsible evolución de los ingresos y los recursos a asignar conforme a las políticas públicas de gasto, estando prohibido incluir autorizaciones de gasto sin el financiamiento correspondiente.</p></div>
       <div class="principle"><div class="num">02</div><h3>Equilibrio fiscal</h3><p>Preservación de la sostenibilidad y responsabilidad fiscal establecidas en la normatividad vigente durante la programación multianual, formulación, aprobación y ejecución de los presupuestos de las Entidades Públicas.</p></div>
       <div class="principle"><div class="num">03</div><h3>Especialidad cuantitativa</h3><p>Toda disposición o acto que implique la realización de gastos debe cuantificar su efecto sobre el Presupuesto, de modo que se sujete en forma estricta al crédito presupuestario autorizado a la Entidad Pública.</p></div>
@@ -314,160 +594,30 @@
       <div class="principle"><div class="num">15</div><h3>Evidencia</h3><p>Las decisiones en el proceso presupuestario orientadas a la financiación y ejecución de políticas públicas se basan en la mejor evidencia disponible y pertinente.</p></div>
       <div class="principle"><div class="num">16</div><h3>Rectoría normativa y operatividad descentralizada</h3><p>El Sistema Nacional de Presupuesto Público se regula de manera centralizada en lo técnico-normativo, correspondiendo a las entidades el desarrollo del proceso presupuestario.</p></div>
     </div>
-
-    <div class="defs">
-      <h2>Definiciones clave del proceso de ejecución</h2>
-      <dl class="def-list">
-        <div class="def-row"><dt>Crédito presupuestario</dt><dd>Es la dotación consignada en el Presupuesto, así como en sus modificaciones, que constituye el monto límite para que las Entidades puedan ejecutar gasto público. <em>(Art. 15)</em></dd></div>
-        <div class="def-row"><dt>PIA — Presupuesto Institucional de Apertura</dt><dd>Presupuesto aprobado por cada Pliego. Los del Gobierno Nacional lo aprueban a más tardar el 31 de diciembre del año fiscal anterior; los de Gobierno Regional y Local, mediante Acuerdo de Consejo Regional o Concejo Municipal, en el mismo plazo. <em>(Art. 31)</em></dd></div>
-        <div class="def-row"><dt>Certificación de crédito presupuestario</dt><dd>Acto de administración cuya finalidad es garantizar que se cuenta con el crédito presupuestario disponible y libre de afectación, para comprometer un gasto con cargo al presupuesto institucional autorizado para el año fiscal respectivo. <em>(Art. 41.1)</em></dd></div>
-        <div class="def-row"><dt>Compromiso</dt><dd>Acto mediante el cual se acuerda, luego del cumplimiento de los trámites legalmente establecidos, la realización de gastos por un importe determinado o determinable, afectando los créditos presupuestarios, con sujeción al monto certificado. <em>(Art. 42.1)</em></dd></div>
-        <div class="def-row"><dt>Devengado</dt><dd>Acto mediante el cual se reconoce una obligación de pago, derivada de un gasto aprobado y comprometido, que se produce previa acreditación documental de la realización de la prestación o el derecho del acreedor. <em>(Art. 43.1)</em></dd></div>
-        <div class="def-row"><dt>Pago</dt><dd>Acto mediante el cual se extingue, en forma parcial o total, el monto de la obligación reconocida. Se prohíbe efectuar pago de obligaciones no devengadas. <em>(Art. 44.1)</em></dd></div>
-      </dl>
-      <p class="source-note">Texto oficial del DL 1440 (El Peruano, edición del 16/09/2018). El PIM (Presupuesto Institucional Modificado) y el Girado no son términos que el DL 1440 defina literalmente: el PIM surge de las "Modificaciones Presupuestarias" reguladas en los Arts. 45–51, y el Girado corresponde a las normas del Sistema Nacional de Tesorería (DL 1441).</p>
-    </div>
+        <p class="source-note">Texto oficial del DL 1440 (El Peruano, edición del 16/09/2018). El PIM (Presupuesto Institucional Modificado) y el Girado no son términos que el DL 1440 defina literalmente: el PIM surge de las "Modificaciones Presupuestarias" reguladas en los Arts. 45–51, y el Girado corresponde a las normas del Sistema Nacional de Tesorería (DL 1441).</p>
+      </div>
+    </details>
   </div>
 </section>
 
-<!-- ============================================================ -->
-<!-- SECCIÓN 3 — TABLERO                                          -->
-<!-- ============================================================ -->
-<section id="tablero" class="tight">
-  <div class="wrap">
-    <div class="head-row">
-      <div>
-        <div class="eyebrow">Datos abiertos MEF · Consulta Amigable</div>
-        <h2 class="title">Seguimiento de la Ejecución Presupuestal 2026</h2>
-        <p class="subtitle">Avance del gasto público por nivel de gobierno, sector, función, departamento y proyecto de inversión, con filtros interactivos.</p>
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a class="btn btn-secondary" id="pbiLink" href="#" target="_blank" rel="noopener">Ver análisis completo en Power BI ↗</a>
-        <a class="btn btn-primary" href="tablero/index.html" target="_blank" rel="noopener">Abrir a pantalla completa ↗</a>
-      </div>
-    </div>
-
-    <div class="iframe-wrap">
-      <iframe id="tableroFrame" src="tablero/index.html" title="Tablero de ejecución presupuestal 2026" loading="lazy"></iframe>
-      <a class="fullscreen-link" href="tablero/index.html" target="_blank" rel="noopener">¿Prefieres verlo a pantalla completa? Ábrelo aquí ↗</a>
-    </div>
-
-    <div class="institutional-note">
-      <h3>¿Necesitas esto para tu institución?</h3>
-      <p>Puedo adaptar este mismo tablero a los datos y la identidad de tu gobierno regional, municipalidad o entidad — con mantenimiento incluido — o hacer un análisis a medida sobre tu presupuesto. <a href="#contacto" data-servicio="Tablero de seguimiento para mi institución">Escríbeme</a> o revisa los <a href="#servicios">servicios</a>.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================ -->
-<!-- SECCIÓN 4 — REPORTES                                         -->
-<!-- ============================================================ -->
-<section id="reportes">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Publicaciones</div>
-      <h2 class="title">Reportes de seguimiento presupuestal</h2>
-      <p class="subtitle">Informes y bases de datos sobre la ejecución del gasto público: cortes mensuales, análisis por sector, región y proyectos de inversión. Descarga libre.</p>
-    </div>
-    <div class="rep-tools">
-      <input id="repBuscar" type="search" placeholder="Buscar reporte…" aria-label="Buscar reporte">
-      <select id="repTipo" aria-label="Filtrar por tipo"><option value="">Todos los formatos</option></select>
-    </div>
-    <div id="repLista" class="rep-list" aria-live="polite"></div>
-  </div>
-</section>
-
-<!-- ============================================================ -->
-<!-- SECCIÓN 5 — SERVICIOS                                        -->
-<!-- ============================================================ -->
-<section id="servicios">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Servicios</div>
-      <h2 class="title">Convierte tu presupuesto en decisiones</h2>
-      <p class="subtitle">Trabajo con datos oficiales del MEF (SIAF, Consulta Amigable) y con la información interna de tu entidad para que sepas, cada semana, dónde se traba el gasto y qué hacer al respecto.</p>
-    </div>
-
-    <div class="services">
-      <div class="service">
-        <div class="ico" aria-hidden="true">◎</div>
-        <h3>Análisis presupuestal a medida</h3>
-        <p>Diagnóstico de la ejecución de tu entidad, sector o región, con conclusiones accionables.</p>
-        <ul>
-          <li>Avance real vs. ritmo esperado (PIM, certificado, devengado)</li>
-          <li>Cuellos de botella por genérica, fuente y proyecto</li>
-          <li>Comparación con entidades similares</li>
-          <li>Informe ejecutivo y presentación de resultados</li>
-        </ul>
-        <a class="cta" href="#contacto" data-servicio="Análisis presupuestal a medida">Solicitar análisis →</a>
-      </div>
-      <div class="service">
-        <div class="ico" aria-hidden="true">▦</div>
-        <h3>Construcción de tableros</h3>
-        <p>Tableros interactivos de seguimiento, con la identidad de tu institución y actualización automática.</p>
-        <ul>
-          <li>Web o Power BI, listos para compartir</li>
-          <li>Datos del MEF actualizados sin trabajo manual</li>
-          <li>Indicadores, semáforos y alertas de ejecución</li>
-          <li>Capacitación y mantenimiento incluidos</li>
-        </ul>
-        <a class="cta" href="#contacto" data-servicio="Construcción de tablero">Cotizar tablero →</a>
-      </div>
-      <div class="service">
-        <div class="ico" aria-hidden="true">✉</div>
-        <h3>Reportes periódicos</h3>
-        <p>Boletín de seguimiento semanal o mensual sobre las entidades, proyectos o territorios que te interesan.</p>
-        <ul>
-          <li>Alertas de baja ejecución y proyectos paralizados</li>
-          <li>Ranking de entidades y evolución mensual</li>
-          <li>Bases de datos limpias en Excel</li>
-          <li>Ideal para despachos, consejeros, ONG y medios</li>
-        </ul>
-        <a class="cta" href="#contacto" data-servicio="Reportes periódicos">Suscribirme →</a>
-      </div>
-    </div>
-
-    <div class="audience">
-      <strong>Para:</strong>
-      <span class="badge">Gobiernos regionales</span>
-      <span class="badge">Municipalidades</span>
-      <span class="badge">Ministerios y programas</span>
-      <span class="badge">Despachos congresales</span>
-      <span class="badge">ONG y cooperación</span>
-      <span class="badge">Medios y consultoras</span>
-    </div>
-
-    <div class="steps">
-      <div class="step"><h4>Conversamos</h4><p>Me cuentas qué necesitas seguir y para quién es la información.</p></div>
-      <div class="step"><h4>Propuesta</h4><p>Te envío alcance, plazos y costo en un documento corto.</p></div>
-      <div class="step"><h4>Construcción</h4><p>Desarrollo el análisis o tablero con revisiones contigo.</p></div>
-      <div class="step"><h4>Entrega y soporte</h4><p>Entrego, capacito a tu equipo y lo mantengo actualizado.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================ -->
-<!-- SECCIÓN 6 — CONTACTO                                         -->
-<!-- ============================================================ -->
+<!-- ============================ CONTACTO ============================ -->
 <section id="contacto">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <div class="eyebrow">Contacto</div>
-      <h2 class="title">Hablemos de tu proyecto</h2>
-      <p class="subtitle">Cuéntame qué necesitas y te respondo en menos de 48 horas hábiles con una propuesta.</p>
+      <h2>Hablemos de tu proyecto</h2>
+      <p>Cuéntame qué necesitas y te respondo en menos de 48 horas hábiles con una propuesta.</p>
     </div>
-
     <div class="contact-grid">
-      <form id="contactForm" class="contact-form" novalidate>
+      <form id="contactForm" class="contact-form reveal" novalidate>
         <div class="field"><label for="cfNombre">Nombre</label><input id="cfNombre" name="nombre" required autocomplete="name"></div>
         <div class="field"><label for="cfInst">Institución u organización</label><input id="cfInst" name="institucion" autocomplete="organization"></div>
         <div class="field"><label for="cfCorreo">Correo</label><input id="cfCorreo" name="correo" type="email" required autocomplete="email"></div>
         <div class="field"><label for="cfTel">Teléfono / WhatsApp (opcional)</label><input id="cfTel" name="telefono" type="tel" autocomplete="tel"></div>
         <div class="field full"><label for="cfServicio">¿Qué te interesa?</label>
           <select id="cfServicio" name="servicio">
-            <option>Análisis presupuestal a medida</option>
             <option>Construcción de tablero</option>
-            <option>Tablero de seguimiento para mi institución</option>
+            <option>Análisis presupuestal a medida</option>
             <option>Reportes periódicos</option>
             <option>Otro</option>
           </select>
@@ -480,17 +630,16 @@
           <button class="btn btn-primary" type="submit">Enviar mensaje</button>
         </div>
       </form>
-
-      <div class="contact-side">
+      <div class="contact-side reveal">
+        <div class="contact-card" id="ctWaCard" hidden>
+          <h3>WhatsApp</h3>
+          <p>La forma más rápida de conversar.</p>
+          <a class="btn btn-wa" id="ctWa" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        </div>
         <div class="contact-card">
           <h3>Correo</h3>
           <p>Escríbeme directamente.</p>
           <a class="btn btn-secondary" id="ctEmail" href="mailto:daniel@vidartegarcia.com">daniel@vidartegarcia.com</a>
-        </div>
-        <div class="contact-card" id="ctWaCard" hidden>
-          <h3>WhatsApp</h3>
-          <p>Para consultas rápidas.</p>
-          <a class="btn btn-wa" id="ctWa" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
         </div>
         <div class="contact-card" id="ctLiCard" hidden>
           <h3>LinkedIn</h3>
@@ -505,6 +654,10 @@
 <footer class="sitefoot">
   Fuente: Ministerio de Economía y Finanzas del Perú — Consulta Amigable, Gasto Diario 2026 (datos abiertos). · <a href="mailto:daniel@vidartegarcia.com">daniel@vidartegarcia.com</a>
 </footer>
+
+<a class="wa-float" id="waFloat" href="#contacto" aria-label="Escribir por WhatsApp" hidden>
+  <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5.1 9.9 10 5.2 16 5.2s10.9 4.7 10.9 10.6S22 26.4 16 26.4zm6-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-.9 1.2-.3.2-.6.1c-1.6-.8-2.7-1.4-3.8-3.2-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.6 4.9 2.1.9 2.9 1 3.9.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
 
 <script>
   document.getElementById('pbiLink').href = 'https://app.powerbi.com/view?r=eyJrIjoiMzc4ZDQ5YzEtZmJhYy00MDAxLWI5MjQtZTI2Y2NkODY2MjA0IiwidCI6IjU4MmM3ZGM3LWNiYWQtNGZjYy05ZjNjLTk2Y2ZkMWQ4YTYyNSIsImMiOjR9';
@@ -523,6 +676,169 @@
     linkedin: 'https://www.linkedin.com/in/daniel-vidarte-garc%C3%ADa-8303211b0',
     formEndpoint: '',
   };
+
+  /* ---------------- CIFRAS EN VIVO (data/*.json, generado por el scraper) ---------------- */
+  (function(){
+    const $ = id => document.getElementById(id);
+    const nf0 = new Intl.NumberFormat('es-PE', {maximumFractionDigits:0});
+    const nf1 = new Intl.NumberFormat('es-PE', {maximumFractionDigits:1, minimumFractionDigits:1});
+    const pct = x => nf1.format(x*100) + '%';
+    const mm = s => 'S/ ' + nf0.format(s/1e6) + ' M';           // millones
+    const big = s => s >= 1e9 ? 'S/ ' + nf1.format(s/1e9) + ' mil M' : mm(s);
+    const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','setiembre','octubre','noviembre','diciembre'];
+    const MES3 = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Set','Oct','Nov','Dic'];
+    const MIN = new Set(['de','del','la','las','el','los','y','e','en','a','para','por','con','al']);
+    const SIG = new Set(['PCM','ONP','MEF','INEI','SUNAT','RENIEC','EE','II','III','IV']);
+    const limpio = s => String(s).replace(/^\s*\d+\.\s*/, '').trim();
+    const TILDES = {martin:'martín',junin:'junín',huanuco:'huánuco',apurimac:'apurímac',peru:'perú',publica:'pública',publico:'público',gestion:'gestión',economia:'economía',energia:'energía',mineria:'minería',linea:'línea',basica:'básica',periferico:'periférico',atencion:'atención',vias:'vías',educacion:'educación',ambiental:'ambiental',creacion:'creación',ampliacion:'ampliación',construccion:'construcción',proteccion:'protección',prevision:'previsión',comunicacion:'comunicación'};
+    const tilde = w => TILDES[w] || w.replace(/cion$/, 'ción').replace(/siones$/, 'siones').replace(/ciones$/, 'ciones');
+    const titulo = s => limpio(s).toLowerCase().split(' ').map((w,i) => { if (SIG.has(w.toUpperCase())) return w.toUpperCase(); w = tilde(w); return (i && MIN.has(w)) ? w : w.charAt(0).toUpperCase() + w.slice(1); }).join(' ');
+    const mesN = m => parseInt(String(m), 10);
+    const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const color = (a, ideal) => a >= ideal - 0.05 ? 'var(--good)' : a >= ideal - 0.15 ? 'var(--warning)' : 'var(--critical)';
+    const NIV = {'1':'Gobierno Nacional','2':'Gobiernos regionales','3':'Municipalidades'};
+
+    function barra(nombre, a, ideal, derecha){
+      return `<div class="bar-row"><div class="top"><span class="name" title="${esc(nombre)}">${esc(nombre)}</span><span class="val num">${derecha}</span></div>
+        <div class="track"><div class="f" data-w="${Math.min(a,1)*100}" style="background:${color(a, ideal)}"></div>${ideal ? `<div class="mk" style="left:${ideal*100}%"></div>` : ''}</div></div>`;
+    }
+    function animar(root){
+      requestAnimationFrame(() => setTimeout(() => {
+        (root||document).querySelectorAll('[data-w]').forEach(e => e.style.width = e.dataset.w + '%');
+        (root||document).querySelectorAll('[data-h]').forEach(e => e.style.height = e.dataset.h + '%');
+      }, 60));
+    }
+
+    const archivos = ['kpis','nivel_gob','departamento_pim','departamento_ejec','serie_mensual','funcion_pim','funcion_ejec','top_proyectos'];
+    Promise.all(archivos.map(n => fetch('data/' + n + '.json', {cache:'no-cache'}).then(r => { if(!r.ok) throw 0; return r.json(); })))
+      .then(res => { const D = Object.fromEntries(archivos.map((n,i) => [n, res[i]])); pintar(D); })
+      .catch(() => { $('hFoot').textContent = 'No se pudieron cargar las cifras. Revisa el tablero más abajo.'; });
+
+    function pintar(D){
+      const k = D.kpis;
+      const ideal = k.dia_del_anio / k.dias_anio;
+      const avance = k.devengado / k.pim;
+      const falta = k.pim - k.devengado;
+      const diasRest = Math.max(k.dias_anio - k.dia_del_anio, 0);
+      const fc = new Date(k.fecha_corte + 'T12:00:00');
+      const fcTxt = fc.getDate() + ' de ' + MESES[fc.getMonth()] + ' de ' + fc.getFullYear();
+      document.querySelectorAll('[data-anio]').forEach(e => e.textContent = k.anio);
+
+      // ---- hero
+      $('liveTxt').textContent = 'Datos oficiales del MEF al ' + fcTxt;
+      $('hPct').textContent = pct(avance);
+      $('hFill').style.width = '0';
+      setTimeout(() => $('hFill').style.width = (avance*100) + '%', 200);
+      $('hIdeal').style.left = (ideal*100) + '%';
+      $('hIdeal').dataset.label = 'ritmo ideal ' + pct(ideal);
+      const brecha = ideal - avance;
+      $('hFoot').innerHTML = brecha > 0.005
+        ? `A esta fecha debería ir en <b>${pct(ideal)}</b>. Va <b>${nf1.format(brecha*100)} puntos por debajo</b> del ritmo ideal.`
+        : `Va al ritmo esperado para la fecha (${pct(ideal)}).`;
+      $('hPim').textContent = big(k.pim);
+      $('hDev').textContent = big(k.devengado);
+      $('hFalta').textContent = big(falta);
+      $('hDias').textContent = diasRest;
+      $('qCorte').textContent = 'Corte: ' + fcTxt + '.';
+
+      // ---- Q1 región
+      const deps = {};
+      const dep = r => { const n = limpio(r.DEPARTAMENTO_META); if(!n) return null; return deps[n] ??= {nombre:titulo(r.DEPARTAMENTO_META), pim:0, dev:0, niv:{}}; };
+      D.departamento_pim.forEach(r => { const d = dep(r); if(!d) return; d.pim += r.PIM; const nv = r.NIVEL_GOB[0]; (d.niv[nv] ??= {pim:0,dev:0}).pim += r.PIM; });
+      D.departamento_ejec.forEach(r => { const d = dep(r); if(!d) return; d.dev += r.DEVENGADO; const nv = r.NIVEL_GOB[0]; (d.niv[nv] ??= {pim:0,dev:0}).dev += r.DEVENGADO; });
+      const lista = Object.values(deps).filter(d => d.pim > 0 && !/exterior/i.test(d.nombre));
+      lista.forEach(d => d.a = d.dev / d.pim);
+      const rank = [...lista].sort((a,b) => b.a - a.a);
+      const sel = $('selDep');
+      [...lista].sort((a,b) => a.nombre.localeCompare(b.nombre, 'es')).forEach(d => sel.insertAdjacentHTML('beforeend', `<option>${esc(d.nombre)}</option>`));
+      sel.value = lista.some(d => d.nombre === 'Lambayeque') ? 'Lambayeque' : lista[0].nombre;
+      function region(){
+        const d = lista.find(x => x.nombre === sel.value);
+        const pos = rank.indexOf(d) + 1;
+        $('rPim').textContent = mm(d.pim);
+        $('rDev').textContent = mm(d.dev);
+        $('rPct').innerHTML = `<span style="color:${color(d.a, ideal)}">${pct(d.a)}</span>`;
+        $('rTxt').innerHTML = `${esc(d.nombre)} ocupa el puesto <strong>${pos} de ${rank.length}</strong> regiones en avance de gasto. Aún le quedan <strong>${mm(d.pim - d.dev)}</strong> por ejecutar. Así va cada nivel de gobierno dentro de la región:`;
+        $('rNiv').innerHTML = ['1','2','3'].filter(n => d.niv[n] && d.niv[n].pim > 0).map(n => {
+          const x = d.niv[n], a = x.dev / x.pim;
+          return barra(NIV[n], a, ideal, `${pct(a)} · ${mm(x.pim)}`);
+        }).join('');
+        animar($('rNiv'));
+      }
+      sel.addEventListener('change', region); region();
+
+      // ---- Q2 niveles + regiones
+      const niveles = D.nivel_gob.map(r => ({n:NIV[r.NIVEL_GOB[0]] || titulo(r.NIVEL_GOB), a:r.DEVENGADO / r.PIM, pim:r.PIM}));
+      const peor = [...niveles].sort((a,b) => a.a - b.a)[0];
+      $('nTxt').innerHTML = `Con ${pct(ideal)} del año transcurrido, las <strong>${peor.n.toLowerCase()}</strong> son las más atrasadas: llevan <strong class="tag-bad">${pct(peor.a)}</strong> de su presupuesto.`;
+      $('nBars').innerHTML = niveles.map(x => barra(x.n, x.a, ideal, `${pct(x.a)} de ${mm(x.pim)}`)).join('');
+      const top3 = rank.slice(0,3), bot3 = rank.slice(-3).reverse();
+      $('dTxt').innerHTML = `Regiones que más y menos avanzan (todos los niveles de gobierno):`;
+      $('dBars').innerHTML = top3.map(d => barra('▲ ' + d.nombre, d.a, ideal, pct(d.a))).join('') + bot3.map(d => barra('▼ ' + d.nombre, d.a, ideal, pct(d.a))).join('');
+
+      // ---- Q3 meses
+      const porMes = {};
+      D.serie_mensual.forEach(r => porMes[mesN(r.MES)] = (porMes[mesN(r.MES)] || 0) + r.DEVENGADO);
+      const meses = Object.keys(porMes).map(Number).sort((a,b) => a-b);
+      const ult = meses[meses.length-1];
+      const parcial = fc.getMonth()+1 === ult && fc.getDate() < 28;
+      const completos = meses.filter(m => !(parcial && m === ult));
+      const prom = completos.reduce((s,m) => s + porMes[m], 0) / completos.length;
+      const maxV = Math.max(...meses.map(m => porMes[m]));
+      const mMax = completos.reduce((a,m) => porMes[m] > porMes[a] ? m : a, completos[0]);
+      $('mCols').innerHTML = meses.map(m => `<div class="c${parcial && m===ult ? ' partial' : ''}" title="${MES3[m-1]}: ${mm(porMes[m])}"><div class="b" data-h="${porMes[m]/maxV*100}"></div><span>${MES3[m-1]}</span></div>`).join('');
+      $('mTxt').innerHTML = `Porque el presupuesto es anual: lo que no se gasta hasta el 31 de diciembre se pierde. Este año el mes de más gasto fue <strong>${MESES[mMax-1]}</strong> (${mm(porMes[mMax])}), frente a un promedio de ${mm(prom)} por mes.`;
+      $('mLeg').innerHTML = parcial ? `<span><i style="background:var(--c4);height:8px;width:12px;opacity:1"></i>${MES3[ult-1]}: mes en curso, dato parcial</span>` : '';
+
+      // ---- Q4 plata sin usar
+      const diasTransc = k.dia_del_anio;
+      const diario = k.devengado / diasTransc;
+      const necesario = diasRest ? falta / diasRest : 0;
+      $('fBig').textContent = big(falta);
+      $('fTxt').innerHTML = diasRest
+        ? `es lo que falta gastar a ${diasRest} días de cerrar el año. Para usarlo todo habría que gastar <strong>${nf1.format(necesario/diario)} veces más rápido</strong> que el promedio del año. Lo que no se ejecuta, en muchos casos, regresa al Tesoro o se pierde.`
+        : `quedó sin ejecutar al cierre del año.`;
+      $('fAvg').textContent = mm(diario);
+      $('fNeed').textContent = diasRest ? mm(necesario) : '—';
+
+      // ---- Q5 funciones
+      const fun = {};
+      D.funcion_pim.forEach(r => { const n = limpio(r.FUNCION); (fun[n] ??= {n:titulo(r.FUNCION), pim:0, dev:0}).pim += r.PIM; });
+      D.funcion_ejec.forEach(r => { const n = limpio(r.FUNCION); (fun[n] ??= {n:titulo(r.FUNCION), pim:0, dev:0}).dev += r.DEVENGADO; });
+      const fs = Object.values(fun).filter(f => f.pim > 0).sort((a,b) => b.pim - a.pim);
+      const totF = fs.reduce((s,f) => s + f.pim, 0);
+      const f6 = fs.slice(0,6);
+      $('fnTxt').innerHTML = `<strong>${f6[0].n}</strong> se lleva ${pct(f6[0].pim/totF)} del presupuesto. Las 6 funciones más grandes (barra = parte del total):`;
+      const maxF = f6[0].pim;
+      $('fnBars').innerHTML = f6.map(f => `<div class="bar-row"><div class="top"><span class="name">${esc(f.n)}</span><span class="val num">${big(f.pim)}</span></div><div class="track"><div class="f" data-w="${f.pim/maxF*100}" style="background:var(--c1)"></div></div></div>`).join('');
+
+      // ---- Q6 proyectos
+      const ps = D.top_proyectos.filter(p => !/^\s*\d+\.\s*$/.test(p.PRODUCTO_PROYECTO)).slice(0, 8);
+      const lentos = D.top_proyectos.filter(p => p.PIM > 0 && p.DEVENGADO / p.PIM < 0.5).length;
+      $('pTxt').innerHTML = `De las 60 inversiones con más presupuesto, <strong class="tag-bad">${lentos}</strong> no llegan ni a la mitad de su ejecución con ${pct(ideal)} del año transcurrido. Las más grandes:`;
+      $('pList').innerHTML = ps.map(p => {
+        const a = p.DEVENGADO / p.PIM;
+        return `<div class="p"><div class="t" title="${esc(limpio(p.PRODUCTO_PROYECTO))}">${esc(titulo(p.PRODUCTO_PROYECTO))}</div>
+          <div class="m"><span>${esc(NIV[p.NIVEL_GOB[0]] || '')} · ${esc(titulo(p.SECTOR))}</span><span class="num"><b style="color:${color(a, ideal)}">${pct(a)}</b> de ${mm(p.PIM)}</span></div>
+          <div class="track"><div class="f" data-w="${Math.min(a,1)*100}" style="background:${color(a, ideal)}"></div><div class="mk" style="left:${ideal*100}%"></div></div></div>`;
+      }).join('');
+
+      // animar cuando la sección entra en pantalla
+      const sec = $('preguntas');
+      if ('IntersectionObserver' in window){
+        const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { animar(sec); io.disconnect(); } }, {threshold:.05});
+        io.observe(sec);
+      } else animar(sec);
+    }
+  })();
+
+  /* ---------------- aparición suave al hacer scroll ---------------- */
+  (function(){
+    const els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -40px 0px'});
+    els.forEach(e => io.observe(e));
+  })();
 
   /* ---------------- REPORTES ---------------- */
   (function(){
@@ -634,6 +950,11 @@
       aviso('Se abrió tu programa de correo con el mensaje listo. Si no se abrió, escríbeme a ' + C.email + '.', true);
     });
   })();
+
+  if (CONTACTO.whatsapp){
+    const wf = document.getElementById('waFloat');
+    wf.href = document.getElementById('ctWa').href; wf.target = '_blank'; wf.rel = 'noopener'; wf.hidden = false;
+  }
 </script>
 </body>
 </html>
