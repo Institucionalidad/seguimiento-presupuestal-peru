@@ -264,6 +264,48 @@
   .reveal.in{opacity:1;transform:none;}
   @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.meter .fill,.track .f,.cols .c .b{transition:none}}
 
+  /* ---------- ENTIÉNDELO FÁCIL ---------- */
+  #facil{background:linear-gradient(180deg,#fff8e6 0%,var(--page) 100%);}
+  @media (prefers-color-scheme: dark){ #facil{background:linear-gradient(180deg,#1f1a0c 0%,var(--page) 100%);} }
+  .fam-switch{display:inline-flex;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:4px;gap:4px;margin-bottom:22px;flex-wrap:wrap;}
+  .fam-switch button{font:inherit;font-size:14px;font-weight:700;border:0;background:transparent;color:var(--text-secondary);padding:9px 16px;border-radius:999px;cursor:pointer;}
+  .fam-switch button.on{background:var(--ink);color:#fff;}
+  .fam-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:start;}
+  .wallet{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:26px;position:sticky;top:80px;box-shadow:0 10px 30px rgba(0,0,0,.05);}
+  .wallet h3{font-size:19px;}
+  .wallet .sub{font-size:14.5px;color:var(--text-secondary);margin:6px 0 16px;}
+  .waffle{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;}
+  .waffle i{aspect-ratio:1;border-radius:50%;background:var(--surface-2);transition:transform .2s, opacity .2s;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12);}
+  .waffle.dim i:not(.hot){opacity:.18;}
+  .waffle i.hot{transform:scale(1.12);}
+  .wallet .note{font-size:12.5px;color:var(--text-muted);margin-top:14px;}
+  .fam-list{display:flex;flex-direction:column;gap:10px;}
+  .fam{display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;cursor:default;transition:border-color .15s, box-shadow .15s;}
+  .fam:hover,.fam.on{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent);}
+  .fam .em{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:24px;background:color-mix(in srgb,var(--c) 16%,transparent);}
+  .fam h4{font-size:15.5px;}
+  .fam p{margin:2px 0 0;font-size:13.5px;color:var(--text-secondary);line-height:1.45;}
+  .fam .amt{text-align:right;}
+  .fam .amt b{display:block;font-size:21px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;}
+  .fam .amt span{font-size:12px;color:var(--text-muted);font-weight:700;white-space:nowrap;}
+  .fam .mini{grid-column:2/4;height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden;}
+  .fam .mini div{height:100%;background:var(--c);width:0;transition:width 1s cubic-bezier(.2,.8,.2,1);}
+  .facts-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px;}
+  .wow{background:var(--ink);color:#fff;border-radius:16px;padding:20px 22px;}
+  .wow b{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em;color:var(--accent);}
+  .wow p{margin:6px 0 0;font-size:14.5px;color:rgba(255,255,255,.82);}
+  .tipo{margin-top:28px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;}
+  .tipo h3{font-size:18px;}
+  .tipo .sub{font-size:14.5px;color:var(--text-secondary);margin:4px 0 14px;}
+  .stack{display:flex;height:44px;border-radius:12px;overflow:hidden;}
+  .stack div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;}
+  .stack-leg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 18px;margin-top:14px;}
+  .stack-leg div{display:flex;gap:10px;font-size:13.5px;color:var(--text-secondary);line-height:1.4;}
+  .stack-leg i{flex-shrink:0;width:12px;height:12px;border-radius:4px;margin-top:3px;}
+  .stack-leg b{color:var(--text-primary);}
+  @media (max-width:980px){ .fam-grid{grid-template-columns:1fr;} .wallet{position:static;} .facts-row{grid-template-columns:1fr;} }
+  @media (max-width:640px){ .fam{grid-template-columns:40px 1fr auto;gap:10px;padding:12px;} .fam .em{width:40px;height:40px;font-size:20px;} .fam .amt b{font-size:18px;} }
+
   @media (max-width:980px){
     .hero-grid,.about,.contact-grid{grid-template-columns:1fr;}
     .q-card,.q-card.wide{grid-column:1/-1;}
@@ -299,6 +341,7 @@
   <div class="wrap">
     <a class="brand" href="#inicio"><span class="logo">DV</span><span class="txt">Daniel Vidarte García</span></a>
     <div class="links">
+      <a href="#facil">Entiéndelo fácil</a>
       <a href="#preguntas">Preguntas</a>
       <a href="#tablero">Tablero</a>
       <a href="#reportes">Reportes</a>
@@ -318,7 +361,7 @@
       <h1>¿En qué se está gastando <em>tu dinero</em>?</h1>
       <p class="lead">Seguimiento independiente del presupuesto público del Perú: cuánto tiene tu región, cuánto se ha gastado de verdad y cómo van las obras más grandes. Con datos oficiales, en lenguaje claro.</p>
       <div class="ctas">
-        <a class="btn btn-accent" href="#preguntas">Ver las respuestas ↓</a>
+        <a class="btn btn-accent" href="#facil">Entiéndelo fácil ↓</a>
         <a class="btn btn-ghost" href="#tablero">Explorar el tablero</a>
       </div>
     </div>
@@ -343,6 +386,46 @@
     <b>MEF</b><b>BCRP</b><b>PRODUCE</b><b>MIDAGRI</b><b>MIDIS</b><b>Sunass</b><b>GORE Lambayeque</b><b>Municipalidad de Chiclayo</b>
   </div>
 </div>
+
+<!-- ============================ ENTIÉNDELO FÁCIL ============================ -->
+<section id="facil">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Entiéndelo fácil</div>
+      <h2>Si el Perú fuera una familia, ¿en qué gastaría su sueldo?</h2>
+      <p>El presupuesto <span data-anio>2026</span> es de <strong id="fzTotal">S/ 303 mil millones</strong>. Es una cifra difícil de imaginar, así que la llevamos al bolsillo de una familia. Mismas proporciones, otra escala.</p>
+    </div>
+
+    <div class="fam-switch" role="tablist" aria-label="Escala del ejemplo">
+      <button type="button" data-base="3000" class="on">Familia con S/ 3,000 al mes</button>
+      <button type="button" data-base="100">De cada S/ 100</button>
+      <button type="button" data-base="1230">Sueldo mínimo (S/ 1,230)</button>
+    </div>
+
+    <div class="fam-grid">
+      <div class="wallet reveal">
+        <h3 id="fzWalletT">Así se reparten 100 monedas</h3>
+        <p class="sub">Cada círculo es 1 % del presupuesto. Pasa el cursor sobre un rubro para verlo.</p>
+        <div class="waffle" id="fzWaffle" aria-hidden="true"></div>
+        <p class="note">Presupuesto Institucional Modificado (PIM) de los tres niveles de gobierno, agrupado por función del gasto. Fuente: MEF, Consulta Amigable.</p>
+      </div>
+      <div class="fam-list" id="fzList"></div>
+    </div>
+
+    <div class="facts-row">
+      <div class="wow reveal"><b id="fzDia">S/ 830 M</b><p>gasta el Estado en promedio <strong>cada día</strong> del año si ejecuta todo su presupuesto.</p></div>
+      <div class="wow reveal"><b id="fzPer">S/ 8,900</b><p>por cada peruano al año (unos 34 millones de habitantes).</p></div>
+      <div class="wow reveal"><b id="fzDeuda">S/ 85</b><p id="fzDeudaT">se van en pagar deuda por cada S/ 100 que se invierten en salud.</p></div>
+    </div>
+
+    <div class="tipo reveal">
+      <h3>Y dentro de cada rubro, ¿en qué se va la plata?</h3>
+      <p class="sub">Como en casa: una parte paga sueldos y gastos del mes, otra arregla o construye, y otra paga las deudas.</p>
+      <div class="stack" id="fzStack"></div>
+      <div class="stack-leg" id="fzLeg"></div>
+    </div>
+  </div>
+</section>
 
 <!-- ============================ PREGUNTAS ============================ -->
 <section id="preguntas">
@@ -830,6 +913,94 @@
         io.observe(sec);
       } else animar(sec);
     }
+  })();
+
+
+  /* ---------------- ENTIÉNDELO FÁCIL ---------------- */
+  (function(){
+    const nf0 = new Intl.NumberFormat('es-PE', {maximumFractionDigits:0});
+    const nf1 = new Intl.NumberFormat('es-PE', {maximumFractionDigits:1, minimumFractionDigits:1});
+    // Agrupación de las 25 funciones del gasto en rubros de una "familia"
+    const RUBROS = [
+      {id:'edu', f:[22], em:'📚', c:'#2a78d6', t:'Educación', d:'El colegio, la universidad y los útiles de los hijos.'},
+      {id:'seg', f:[5,4,6], em:'🛡️', c:'#5b3fd6', t:'Seguridad, defensa y justicia', d:'Rejas, cerradura y vigilante: policía, Fuerzas Armadas y juzgados.'},
+      {id:'sal', f:[20], em:'🏥', c:'#d03b3b', t:'Salud', d:'El seguro, las medicinas y las consultas: hospitales, postas y vacunas.'},
+      {id:'deu', f:[25], em:'💳', c:'#6b6b6b', t:'Pagar deudas', d:'La cuota del préstamo: intereses y capital de la deuda pública.'},
+      {id:'tra', f:[15], em:'🛣️', c:'#eb6834', t:'Transporte', d:'Los pasajes y el arreglo del carro: carreteras, puentes y el metro.'},
+      {id:'ges', f:[3], em:'🏛️', c:'#8a6d3b', t:'Administrar la casa y ahorro de emergencia', d:'Trámites, gestión de ministerios, municipios y regiones, y un fondo para imprevistos.'},
+      {id:'soc', f:[24,23], em:'👵', c:'#1baf7a', t:'Pensiones y ayuda social', d:'Ayudar a los abuelos y a quien más lo necesita: pensiones, Pensión 65, Juntos.'},
+      {id:'agu', f:[18,19,17], em:'💧', c:'#16a3b8', t:'Agua, vivienda y ambiente', d:'Agua, desagüe, mantener la casa y el barrio limpio.'},
+      {id:'pro', f:[10,12,7,9,14,8,11,13,16], em:'🌾', c:'#eda100', t:'Producción y empleo', d:'El negocio familiar: agro, energía, turismo, comercio, pesca e internet.'},
+      {id:'cul', f:[21], em:'⚽', c:'#e0559b', t:'Cultura y deporte', d:'Los paseos y la pichanga del domingo.'},
+      {id:'pol', f:[1,2], em:'🤝', c:'#9aa0a6', t:'Congreso y relaciones exteriores', d:'Las reuniones familiares y la relación con los vecinos.'},
+    ];
+    const GEN = [
+      {g:[1], c:'#2a78d6', t:'Sueldos', d:'Pago de maestros, médicos, policías y demás trabajadores del Estado.'},
+      {g:[6,7], c:'#1baf7a', t:'Obras e inversión', d:'Construir o mejorar: colegios, hospitales, carreteras y equipos.'},
+      {g:[3], c:'#eda100', t:'Bienes y servicios', d:'Los gastos del mes: medicinas, alimentos, luz, mantenimiento y servicios.'},
+      {g:[8], c:'#6b6b6b', t:'Deuda', d:'Cuotas e intereses de los préstamos.'},
+      {g:[2,4,5,0], c:'#9b6bd6', t:'Pensiones, transferencias y otros', d:'Pensiones, subsidios, transferencias y reserva de contingencia.'},
+    ];
+    const cod = s => parseInt(String(s), 10);
+    let base = 3000, D = null;
+
+    Promise.all(['kpis','funcion_pim','generica_pim'].map(n => fetch('data/' + n + '.json', {cache:'no-cache'}).then(r => r.json())))
+      .then(([k, fp, gp]) => { D = {k, fp, gp}; armar(); })
+      .catch(() => {});
+
+    function armar(){
+      const tot = D.fp.reduce((s,r) => s + r.PIM, 0);
+      const porF = {}; D.fp.forEach(r => porF[cod(r.FUNCION)] = (porF[cod(r.FUNCION)] || 0) + r.PIM);
+      RUBROS.forEach(r => r.p = r.f.reduce((s,f) => s + (porF[f] || 0), 0) / tot);
+      RUBROS.sort((a,b) => b.p - a.p);
+      document.getElementById('fzTotal').textContent = 'S/ ' + nf0.format(D.k.pim/1e9) + ' mil millones';
+      document.getElementById('fzDia').textContent = 'S/ ' + nf0.format(D.k.pim / D.k.dias_anio / 1e6) + ' M';
+      document.getElementById('fzPer').textContent = '≈ S/ ' + nf0.format(Math.round(D.k.pim / 34e6 / 100) * 100);
+      const sal = RUBROS.find(r => r.id==='sal').p, deu = RUBROS.find(r => r.id==='deu').p;
+      document.getElementById('fzDeuda').textContent = 'S/ ' + nf0.format(deu/sal*100);
+      document.getElementById('fzDeudaT').innerHTML = 'se van en <strong>pagar deuda</strong> por cada S/ 100 que se destinan a salud.';
+
+      // waffle de 100 círculos (método del mayor residuo para que sumen exactamente 100)
+      const raw = RUBROS.map(r => r.p*100), ent = raw.map(Math.floor);
+      let falta = 100 - ent.reduce((a,b) => a+b, 0);
+      raw.map((v,i) => [v - ent[i], i]).sort((a,b) => b[0]-a[0]).slice(0, falta).forEach(([,i]) => ent[i]++);
+      const w = document.getElementById('fzWaffle');
+      w.innerHTML = RUBROS.map((r,i) => Array.from({length:ent[i]}, () => `<i data-r="${r.id}" style="background:${r.c}" title="${r.t}"></i>`).join('')).join('');
+
+      // tipo de gasto (genérica)
+      const totG = D.gp.reduce((s,r) => s + r.PIM, 0);
+      const porG = {}; D.gp.forEach(r => porG[cod(r.GENERICA)] = (porG[cod(r.GENERICA)] || 0) + r.PIM);
+      GEN.forEach(g => g.p = g.g.reduce((s,x) => s + (porG[x] || 0), 0) / totG);
+      document.getElementById('fzStack').innerHTML = GEN.map(g => `<div style="width:${g.p*100}%;background:${g.c}" title="${g.t}">${g.p > .07 ? nf0.format(g.p*100) + '%' : ''}</div>`).join('');
+      document.getElementById('fzLeg').innerHTML = GEN.map(g => `<div><i style="background:${g.c}"></i><span><b>${g.t} · ${nf0.format(g.p*100)}%</b><br>${g.d}</span></div>`).join('');
+      lista();
+    }
+
+    function lista(){
+      const L = document.getElementById('fzList');
+      const max = RUBROS[0].p;
+      const etiqueta = base === 100 ? 'de cada S/ 100' : base === 3000 ? 'de S/ 3,000 al mes' : 'de S/ 1,230 al mes';
+      document.getElementById('fzWalletT').textContent = base === 100 ? 'Así se reparten 100 soles' : `Así se reparte un sueldo de S/ ${nf0.format(base)}`;
+      L.innerHTML = RUBROS.map(r => {
+        const m = r.p * base;
+        const txt = base === 100 ? 'S/ ' + nf1.format(m) : 'S/ ' + nf0.format(m);
+        return `<div class="fam" data-r="${r.id}" style="--c:${r.c}"><div class="em" aria-hidden="true">${r.em}</div>
+          <div><h4>${r.t}</h4><p>${r.d}</p></div>
+          <div class="amt"><b class="num">${txt}</b><span>${etiqueta} · ${nf1.format(r.p*100)}%</span></div>
+          <div class="mini"><div data-w="${r.p/max*100}"></div></div></div>`;
+      }).join('');
+      requestAnimationFrame(() => setTimeout(() => L.querySelectorAll('[data-w]').forEach(e => e.style.width = e.dataset.w + '%'), 60));
+      const w = document.getElementById('fzWaffle');
+      L.querySelectorAll('.fam').forEach(el => {
+        el.addEventListener('mouseenter', () => { w.classList.add('dim'); w.querySelectorAll(`[data-r="${el.dataset.r}"]`).forEach(i => i.classList.add('hot')); });
+        el.addEventListener('mouseleave', () => { w.classList.remove('dim'); w.querySelectorAll('.hot').forEach(i => i.classList.remove('hot')); });
+      });
+    }
+
+    document.querySelectorAll('.fam-switch button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.fam-switch button').forEach(x => x.classList.toggle('on', x === b));
+      base = +b.dataset.base; if (D) lista();
+    }));
   })();
 
   /* ---------------- aparición suave al hacer scroll ---------------- */
