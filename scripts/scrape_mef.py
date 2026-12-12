@@ -73,7 +73,8 @@ DIMENSIONES = [
     ("PRODUCTO_PROYECTO", "PRODUCTO_PROYECTO_NOMBRE", True, "PRODUCTO_PROYECTO"),
 ]
 COLUMNAS = (
-    ["MES_EJE", "NIVEL_GOBIERNO", "TIPO_ACT_PROY"]
+    ["MES_EJE", "NIVEL_GOBIERNO", "TIPO_ACT_PROY", "SEC_EJEC", "EJECUTORA_NOMBRE",
+     "DEPARTAMENTO_EJECUTORA", "DEPARTAMENTO_EJECUTORA_NOMBRE"]
     + [c for d in DIMENSIONES for c in d[:2]]
     + list(MONTOS)
 )
@@ -176,6 +177,16 @@ def preparar(bloque: pd.DataFrame) -> pd.DataFrame:
     df["ES_PROYECTO"] = bloque["TIPO_ACT_PROY"].fillna("").str.strip().str.lstrip("0") == "2"
     for cod, nom, quitar, salida in DIMENSIONES:
         df[salida] = etiqueta(bloque[cod], bloque[nom], quitar)
+    # En Gobiernos Locales el MEF deja vacíos SECTOR y PLIEGO: se usa el
+    # departamento de la ejecutora como "sector" y la municipalidad como "pliego".
+    sin_sector = bloque["SECTOR"].fillna("").str.strip() == ""
+    if sin_sector.any():
+        df.loc[sin_sector, "SECTOR"] = etiqueta(
+            bloque.loc[sin_sector, "DEPARTAMENTO_EJECUTORA"], bloque.loc[sin_sector, "DEPARTAMENTO_EJECUTORA_NOMBRE"], True)
+    sin_pliego = bloque["PLIEGO"].fillna("").str.strip() == ""
+    if sin_pliego.any():
+        df.loc[sin_pliego, "PLIEGO"] = etiqueta(
+            bloque.loc[sin_pliego, "SEC_EJEC"], bloque.loc[sin_pliego, "EJECUTORA_NOMBRE"], False)
     for col, salida in MONTOS.items():
         df[salida] = pd.to_numeric(bloque[col], errors="coerce").fillna(0.0)
     return df
