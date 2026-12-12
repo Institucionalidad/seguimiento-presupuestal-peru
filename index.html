@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daniel Vidarte García — Presupuesto Público</title>
-<meta name="description" content="Presentación, marco normativo (DL 1440) y tablero de seguimiento de la ejecución del presupuesto público del Perú 2026.">
+<meta name="description" content="Tablero de seguimiento de la ejecución del presupuesto público del Perú 2026, reportes descargables y servicios de análisis presupuestal y construcción de tableros.">
 <style>
   :root{
     color-scheme: light;
@@ -136,6 +136,69 @@
   .institutional-note p{font-size:14px;color:var(--text-secondary);margin:0;max-width:70ch;line-height:1.6;}
   .institutional-note a{font-weight:600;}
 
+  /* ================= REPORTES ================= */
+  #reportes{background:var(--surface-2);}
+  .sec-head h2.title{font-size:clamp(24px,3vw,30px);}
+  .sec-head .subtitle{font-size:15.5px;color:var(--text-secondary);margin-top:8px;max-width:64ch;}
+  .rep-tools{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 18px;}
+  .rep-tools input,.rep-tools select{font:inherit;font-size:14px;padding:10px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text-primary);}
+  .rep-tools input{flex:1;min-width:220px;}
+  .rep-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;}
+  .rep-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:8px;}
+  .rep-card .meta{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--text-muted);font-weight:600;}
+  .rep-card .tag{font-size:11px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--c1) 14%,transparent);color:var(--c1);}
+  .rep-card h3{font-size:16px;line-height:1.35;}
+  .rep-card p{font-size:14px;color:var(--text-secondary);margin:0;line-height:1.55;}
+  .rep-card .acciones{margin-top:auto;padding-top:8px;display:flex;gap:8px;}
+  .rep-empty{padding:36px;text-align:center;color:var(--text-secondary);background:var(--surface);border:1px dashed var(--baseline);border-radius:12px;font-size:15px;}
+
+  /* ================= SERVICIOS ================= */
+  .services{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .service{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:26px 24px;display:flex;flex-direction:column;}
+  .service .ico{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c1) 14%,transparent);color:var(--c1);font-size:20px;margin-bottom:14px;}
+  .service h3{font-size:17px;margin-bottom:8px;}
+  .service p{font-size:14.5px;color:var(--text-secondary);margin:0 0 12px;line-height:1.6;}
+  .service ul{margin:0 0 16px;padding-left:18px;font-size:14px;color:var(--text-secondary);line-height:1.7;}
+  .service .cta{margin-top:auto;font-size:14px;font-weight:700;text-decoration:none;}
+  .audience{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13.5px;color:var(--text-secondary);}
+  .steps{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:paso;}
+  .step{border-top:2px solid var(--c1);padding-top:14px;}
+  .step::before{counter-increment:paso;content:"0" counter(paso);font-size:12px;font-weight:700;color:var(--c1);letter-spacing:.04em;}
+  .step h4{margin:4px 0 6px;font-size:15px;}
+  .step p{margin:0;font-size:14px;color:var(--text-secondary);line-height:1.55;}
+
+  /* ================= CONTACTO ================= */
+  #contacto{background:var(--surface-2);}
+  .contact-grid{margin-top:32px;display:grid;grid-template-columns:1.3fr .7fr;gap:32px;align-items:start;}
+  form.contact-form{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .field{display:flex;flex-direction:column;gap:6px;}
+  .field.full{grid-column:1/-1;}
+  .field label{font-size:13px;font-weight:700;color:var(--text-secondary);}
+  .field input,.field select,.field textarea{font:inherit;font-size:15px;padding:11px 13px;border-radius:8px;border:1px solid var(--border);background:var(--page);color:var(--text-primary);}
+  .field textarea{min-height:130px;resize:vertical;}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--c1);outline-offset:1px;}
+  .form-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;}
+  .form-foot small{color:var(--text-muted);font-size:12.5px;max-width:46ch;}
+  button.btn{border:0;cursor:pointer;font-family:inherit;}
+  .form-status{grid-column:1/-1;font-size:14px;font-weight:600;display:none;}
+  .form-status.ok{display:block;color:var(--success-text);}
+  .form-status.err{display:block;color:var(--critical);}
+  .hp{position:absolute;left:-9999px;}
+  .contact-side{display:flex;flex-direction:column;gap:14px;}
+  .contact-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;}
+  .contact-card h3{font-size:15px;margin-bottom:6px;}
+  .contact-card p{font-size:14px;color:var(--text-secondary);margin:0 0 12px;}
+  .btn-wa{background:#1faa53;color:#fff;}
+
+  @media (max-width:860px){
+    .services{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr 1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    form.contact-form{grid-template-columns:1fr;}
+    nav.topnav .links{gap:14px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;}
+    nav.topnav .brand{display:none;}
+  }
+
   footer.sitefoot{padding:40px 0 64px;text-align:center;font-size:12.5px;color:var(--text-muted);}
 </style>
 </head>
@@ -148,6 +211,9 @@
       <a href="#portada">Portada</a>
       <a href="#dl1440">DL 1440</a>
       <a href="#tablero">Tablero</a>
+      <a href="#reportes">Reportes</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#contacto">Contacto</a>
     </div>
   </div>
 </nav>
@@ -288,7 +354,150 @@
 
     <div class="institutional-note">
       <h3>¿Necesitas esto para tu institución?</h3>
-      <p>Puedo adaptar este mismo tablero a los datos y la identidad de tu gobierno regional, municipalidad o entidad — con mantenimiento incluido — o hacer un análisis a medida sobre tu presupuesto. <a href="mailto:daniel@vidartegarcia.com?subject=Tablero%20de%20presupuesto%20para%20mi%20instituci%C3%B3n">Escríbeme</a>.</p>
+      <p>Puedo adaptar este mismo tablero a los datos y la identidad de tu gobierno regional, municipalidad o entidad — con mantenimiento incluido — o hacer un análisis a medida sobre tu presupuesto. <a href="#contacto" data-servicio="Tablero de seguimiento para mi institución">Escríbeme</a> o revisa los <a href="#servicios">servicios</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECCIÓN 4 — REPORTES                                         -->
+<!-- ============================================================ -->
+<section id="reportes">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Publicaciones</div>
+      <h2 class="title">Reportes de seguimiento presupuestal</h2>
+      <p class="subtitle">Informes y bases de datos sobre la ejecución del gasto público: cortes mensuales, análisis por sector, región y proyectos de inversión. Descarga libre.</p>
+    </div>
+    <div class="rep-tools">
+      <input id="repBuscar" type="search" placeholder="Buscar reporte…" aria-label="Buscar reporte">
+      <select id="repTipo" aria-label="Filtrar por tipo"><option value="">Todos los formatos</option></select>
+    </div>
+    <div id="repLista" class="rep-list" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECCIÓN 5 — SERVICIOS                                        -->
+<!-- ============================================================ -->
+<section id="servicios">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Servicios</div>
+      <h2 class="title">Convierte tu presupuesto en decisiones</h2>
+      <p class="subtitle">Trabajo con datos oficiales del MEF (SIAF, Consulta Amigable) y con la información interna de tu entidad para que sepas, cada semana, dónde se traba el gasto y qué hacer al respecto.</p>
+    </div>
+
+    <div class="services">
+      <div class="service">
+        <div class="ico" aria-hidden="true">◎</div>
+        <h3>Análisis presupuestal a medida</h3>
+        <p>Diagnóstico de la ejecución de tu entidad, sector o región, con conclusiones accionables.</p>
+        <ul>
+          <li>Avance real vs. ritmo esperado (PIM, certificado, devengado)</li>
+          <li>Cuellos de botella por genérica, fuente y proyecto</li>
+          <li>Comparación con entidades similares</li>
+          <li>Informe ejecutivo y presentación de resultados</li>
+        </ul>
+        <a class="cta" href="#contacto" data-servicio="Análisis presupuestal a medida">Solicitar análisis →</a>
+      </div>
+      <div class="service">
+        <div class="ico" aria-hidden="true">▦</div>
+        <h3>Construcción de tableros</h3>
+        <p>Tableros interactivos de seguimiento, con la identidad de tu institución y actualización automática.</p>
+        <ul>
+          <li>Web o Power BI, listos para compartir</li>
+          <li>Datos del MEF actualizados sin trabajo manual</li>
+          <li>Indicadores, semáforos y alertas de ejecución</li>
+          <li>Capacitación y mantenimiento incluidos</li>
+        </ul>
+        <a class="cta" href="#contacto" data-servicio="Construcción de tablero">Cotizar tablero →</a>
+      </div>
+      <div class="service">
+        <div class="ico" aria-hidden="true">✉</div>
+        <h3>Reportes periódicos</h3>
+        <p>Boletín de seguimiento semanal o mensual sobre las entidades, proyectos o territorios que te interesan.</p>
+        <ul>
+          <li>Alertas de baja ejecución y proyectos paralizados</li>
+          <li>Ranking de entidades y evolución mensual</li>
+          <li>Bases de datos limpias en Excel</li>
+          <li>Ideal para despachos, consejeros, ONG y medios</li>
+        </ul>
+        <a class="cta" href="#contacto" data-servicio="Reportes periódicos">Suscribirme →</a>
+      </div>
+    </div>
+
+    <div class="audience">
+      <strong>Para:</strong>
+      <span class="badge">Gobiernos regionales</span>
+      <span class="badge">Municipalidades</span>
+      <span class="badge">Ministerios y programas</span>
+      <span class="badge">Despachos congresales</span>
+      <span class="badge">ONG y cooperación</span>
+      <span class="badge">Medios y consultoras</span>
+    </div>
+
+    <div class="steps">
+      <div class="step"><h4>Conversamos</h4><p>Me cuentas qué necesitas seguir y para quién es la información.</p></div>
+      <div class="step"><h4>Propuesta</h4><p>Te envío alcance, plazos y costo en un documento corto.</p></div>
+      <div class="step"><h4>Construcción</h4><p>Desarrollo el análisis o tablero con revisiones contigo.</p></div>
+      <div class="step"><h4>Entrega y soporte</h4><p>Entrego, capacito a tu equipo y lo mantengo actualizado.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SECCIÓN 6 — CONTACTO                                         -->
+<!-- ============================================================ -->
+<section id="contacto">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Contacto</div>
+      <h2 class="title">Hablemos de tu proyecto</h2>
+      <p class="subtitle">Cuéntame qué necesitas y te respondo en menos de 48 horas hábiles con una propuesta.</p>
+    </div>
+
+    <div class="contact-grid">
+      <form id="contactForm" class="contact-form" novalidate>
+        <div class="field"><label for="cfNombre">Nombre</label><input id="cfNombre" name="nombre" required autocomplete="name"></div>
+        <div class="field"><label for="cfInst">Institución u organización</label><input id="cfInst" name="institucion" autocomplete="organization"></div>
+        <div class="field"><label for="cfCorreo">Correo</label><input id="cfCorreo" name="correo" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="cfTel">Teléfono / WhatsApp (opcional)</label><input id="cfTel" name="telefono" type="tel" autocomplete="tel"></div>
+        <div class="field full"><label for="cfServicio">¿Qué te interesa?</label>
+          <select id="cfServicio" name="servicio">
+            <option>Análisis presupuestal a medida</option>
+            <option>Construcción de tablero</option>
+            <option>Tablero de seguimiento para mi institución</option>
+            <option>Reportes periódicos</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="field full"><label for="cfMensaje">Mensaje</label><textarea id="cfMensaje" name="mensaje" required placeholder="Ej.: Somos la Municipalidad de… y queremos un tablero para seguir la ejecución de nuestros proyectos de inversión."></textarea></div>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="form-status" id="cfStatus" role="status"></div>
+        <div class="form-foot">
+          <small>Tus datos solo se usan para responder tu consulta.</small>
+          <button class="btn btn-primary" type="submit">Enviar mensaje</button>
+        </div>
+      </form>
+
+      <div class="contact-side">
+        <div class="contact-card">
+          <h3>Correo</h3>
+          <p>Escríbeme directamente.</p>
+          <a class="btn btn-secondary" id="ctEmail" href="mailto:daniel@vidartegarcia.com">daniel@vidartegarcia.com</a>
+        </div>
+        <div class="contact-card" id="ctWaCard" hidden>
+          <h3>WhatsApp</h3>
+          <p>Para consultas rápidas.</p>
+          <a class="btn btn-wa" id="ctWa" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        </div>
+        <div class="contact-card" id="ctLiCard" hidden>
+          <h3>LinkedIn</h3>
+          <p>Conoce mi trayectoria.</p>
+          <a class="btn btn-secondary" id="ctLi" href="#" target="_blank" rel="noopener">Ver perfil ↗</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -299,6 +508,132 @@
 
 <script>
   document.getElementById('pbiLink').href = 'https://app.powerbi.com/view?r=eyJrIjoiMzc4ZDQ5YzEtZmJhYy00MDAxLWI5MjQtZTI2Y2NkODY2MjA0IiwidCI6IjU4MmM3ZGM3LWNiYWQtNGZjYy05ZjNjLTk2Y2ZkMWQ4YTYyNSIsImMiOjR9';
+
+  /* ---------------- CONFIGURACIÓN DE CONTACTO ----------------
+     email:        correo que recibe las consultas.
+     whatsapp:     número con código de país, solo dígitos (ej. "51987654321").
+                   Vacío = no se muestra el botón de WhatsApp.
+     linkedin:     URL del perfil. Vacío = no se muestra.
+     formEndpoint: URL de Formspree (https://formspree.io/f/xxxx) u otro servicio
+                   que reciba formularios. Vacío = el formulario abre el correo
+                   del visitante con el mensaje ya escrito. */
+  const CONTACTO = {
+    email: 'daniel@vidartegarcia.com',
+    whatsapp: '',
+    linkedin: '',
+    formEndpoint: '',
+  };
+
+  /* ---------------- REPORTES ---------------- */
+  (function(){
+    const lista = document.getElementById('repLista');
+    const buscar = document.getElementById('repBuscar');
+    const tipoSel = document.getElementById('repTipo');
+    const REPO = 'Institucionalidad/seguimiento-presupuestal-peru';
+    let reportes = [];
+    const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const fmtFecha = f => { const d = new Date(f + 'T12:00:00'); return isNaN(d) ? '' : d.toLocaleDateString('es-PE', {day:'numeric', month:'long', year:'numeric'}); };
+    const fmtTam = kb => kb >= 1024 ? (kb/1024).toFixed(1) + ' MB' : kb + ' KB';
+
+    function pintar(){
+      const q = buscar.value.trim().toLowerCase();
+      const t = tipoSel.value;
+      const vis = reportes.filter(r => (!t || r.tipo === t) && (!q || (r.titulo + ' ' + (r.descripcion||'')).toLowerCase().includes(q)));
+      if (!reportes.length){ lista.innerHTML = '<div class="rep-empty" style="grid-column:1/-1">Muy pronto publicaré aquí los primeros reportes. Si quieres recibirlos, <a href="#contacto" data-servicio="Reportes periódicos">déjame tu correo</a>.</div>'; return; }
+      if (!vis.length){ lista.innerHTML = '<div class="rep-empty" style="grid-column:1/-1">Ningún reporte coincide con la búsqueda.</div>'; return; }
+      lista.innerHTML = vis.map(r => {
+        const url = 'reportes/' + encodeURIComponent(r.archivo);
+        const ver = r.tipo === 'PDF' ? `<a class="btn btn-secondary" href="${url}" target="_blank" rel="noopener">Ver</a>` : '';
+        return `<article class="rep-card">
+          <div class="meta"><span class="tag">${esc(r.tipo)}</span>${r.fecha ? esc(fmtFecha(r.fecha)) : ''}${r.kb ? ' · ' + fmtTam(r.kb) : ''}</div>
+          <h3>${esc(r.titulo)}</h3>
+          ${r.descripcion ? `<p>${esc(r.descripcion)}</p>` : ''}
+          <div class="acciones">${ver}<a class="btn btn-primary" href="${url}" download>Descargar</a></div>
+        </article>`;
+      }).join('');
+    }
+
+    function cargarTipos(){
+      [...new Set(reportes.map(r => r.tipo))].sort().forEach(t => tipoSel.insertAdjacentHTML('beforeend', `<option>${esc(t)}</option>`));
+    }
+
+    // Respaldo: si index.json aún no existe, lista la carpeta con la API pública de GitHub.
+    async function desdeGithub(){
+      const ext = {pdf:'PDF',xlsx:'Excel',xls:'Excel',xlsm:'Excel',csv:'CSV',docx:'Word',doc:'Word',pptx:'PowerPoint',ppt:'PowerPoint',zip:'ZIP'};
+      const r = await fetch(`https://api.github.com/repos/${REPO}/contents/reportes`);
+      if (!r.ok) return [];
+      return (await r.json()).filter(f => f.type === 'file' && ext[f.name.split('.').pop().toLowerCase()]).map(f => {
+        const base = f.name.replace(/\.[^.]+$/, '');
+        const m = base.match(/^(\d{4})[-_.](\d{2})(?:[-_.](\d{2}))?[\s_\-–—.]*/);
+        return { archivo: f.name, titulo: (m ? base.slice(m[0].length) : base).replace(/_+/g,' ').trim() || base,
+                 fecha: m ? `${m[1]}-${m[2]}-${m[3]||'01'}` : '', tipo: ext[f.name.split('.').pop().toLowerCase()],
+                 kb: Math.round(f.size/1024), descripcion: '' };
+      }).sort((a,b) => (b.fecha||'').localeCompare(a.fecha||''));
+    }
+
+    (async () => {
+      try {
+        const r = await fetch('reportes/index.json', {cache:'no-cache'});
+        reportes = r.ok ? await r.json() : [];
+      } catch(e) { reportes = []; }
+      if (!reportes.length) { try { reportes = await desdeGithub(); } catch(e) {} }
+      cargarTipos(); pintar();
+    })();
+    buscar.addEventListener('input', pintar);
+    tipoSel.addEventListener('change', pintar);
+  })();
+
+  /* ---------------- CONTACTO ---------------- */
+  (function(){
+    const C = CONTACTO;
+    document.getElementById('ctEmail').href = 'mailto:' + C.email;
+    document.getElementById('ctEmail').textContent = C.email;
+    const waTexto = encodeURIComponent('Hola Daniel, vi tu página de seguimiento presupuestal y quisiera conversar sobre ');
+    if (C.whatsapp) {
+      document.getElementById('ctWa').href = `https://wa.me/${C.whatsapp}?text=${waTexto}`;
+      document.getElementById('ctWaCard').hidden = false;
+    }
+    if (C.linkedin) {
+      document.getElementById('ctLi').href = C.linkedin;
+      document.getElementById('ctLiCard').hidden = false;
+    }
+
+    // Los botones "Solicitar / Cotizar" preseleccionan el servicio en el formulario
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[data-servicio]');
+      if (!a) return;
+      const sel = document.getElementById('cfServicio');
+      [...sel.options].forEach(o => { if (o.text === a.dataset.servicio) sel.value = o.text; });
+    });
+
+    const form = document.getElementById('contactForm');
+    const estado = document.getElementById('cfStatus');
+    const aviso = (txt, ok) => { estado.textContent = txt; estado.className = 'form-status ' + (ok ? 'ok' : 'err'); };
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const d = Object.fromEntries(new FormData(form));
+      if (d._gotcha) return; // bot
+      if (C.formEndpoint) {
+        const btn = form.querySelector('button[type=submit]');
+        btn.disabled = true; btn.textContent = 'Enviando…';
+        try {
+          const r = await fetch(C.formEndpoint, { method:'POST', headers:{'Accept':'application/json'}, body:new FormData(form) });
+          if (!r.ok) throw new Error(r.status);
+          form.reset();
+          aviso('¡Gracias! Recibí tu mensaje y te responderé pronto.', true);
+        } catch(err) {
+          aviso('No se pudo enviar el formulario. Escríbeme directamente a ' + C.email + '.', false);
+        } finally { btn.disabled = false; btn.textContent = 'Enviar mensaje'; }
+        return;
+      }
+      const asunto = `${d.servicio} — ${d.institucion || d.nombre}`;
+      const cuerpo = `${d.mensaje}\n\n—\nNombre: ${d.nombre}\nInstitución: ${d.institucion || '-'}\nCorreo: ${d.correo}\nTeléfono: ${d.telefono || '-'}`;
+      window.location.href = `mailto:${C.email}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+      aviso('Se abrió tu programa de correo con el mensaje listo. Si no se abrió, escríbeme a ' + C.email + '.', true);
+    });
+  })();
 </script>
 </body>
 </html>
